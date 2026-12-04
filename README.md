@@ -22,6 +22,12 @@ npm run preview
 
 静态产物位于 `dist/`。配置 Pages 站点地址后，构建会生成 RSS、Sitemap 和绝对站点元数据。
 
+## 发布状态
+
+通过人工验收的候选版本为 `v1.0.0-rc.1`。正式站点和 GitHub Release 地址会在部署及线上验收完成后补入此处。
+
+GitHub Actions 根据仓库名推导 Pages 的默认路径。账号站点使用 `/`，普通项目站点使用 `/<仓库名>/`。正式发布时优先使用 GitHub Pages 返回的站点地址和 base。发布及回滚步骤见 [部署指南](docs/deployment-guide.md)。
+
 ## 内容与维护
 
 - [内容维护指南](docs/content-guide.md)包含 Blog、Research 和 Project 的完整 Markdown 模板。
