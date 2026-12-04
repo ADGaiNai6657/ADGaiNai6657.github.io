@@ -24,10 +24,10 @@ const { currentSection } = Astro.props;
     <div class="header-actions flex items-center justify-end gap-2">
       <ThemeToggle />
       <details class="mobile-nav relative sm:hidden">
-        <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg border border-line text-muted" aria-label={messages.navigation.menu}>
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-line text-muted" aria-label={messages.navigation.menu}>
           <Menu size={20} aria-hidden="true" />
         </summary>
-        <div class="mobile-panel absolute top-[calc(100%+0.5rem)] right-0 min-w-40 rounded-2xl border border-line bg-surface p-2 shadow-lg">
+        <div class="mobile-panel absolute top-[calc(100%+0.5rem)] right-0 min-w-40 border border-line bg-surface p-2">
           <Navigation currentSection={currentSection} />
         </div>
       </details>

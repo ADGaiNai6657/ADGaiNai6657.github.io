@@ -24,11 +24,11 @@ const { home, pages } = messages;
   </InfoCard>
   <InfoCard title={home.github} icon={GitFork} class="lg:col-span-8">
     <dl class="grid gap-2 lg:grid-cols-2">
-      <div class="flex flex-wrap items-baseline justify-between gap-x-2 rounded-lg bg-page px-3 py-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-2 bg-page px-3 py-2">
         <dt class="font-medium text-ink">{profile.githubProfile}</dt>
         <dd class="text-sm">{profile.githubStatus}</dd>
       </div>
-      <div class="flex flex-wrap items-baseline justify-between gap-x-2 rounded-lg bg-page px-3 py-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-2 bg-page px-3 py-2">
         <dt class="font-medium text-ink">{profile.githubRepositories}</dt>
         <dd class="text-sm">{profile.githubStatus}</dd>
       </div>
@@ -38,11 +38,3 @@ const { home, pages } = messages;
     <p>{profile.contact}</p>
   </InfoCard>
 </div>
-
-<style>
-  .bento-grid > :global(section) {
-    border-radius: 1.5rem;
-    border-color: var(--line);
-    box-shadow: 0 1px 2px rgb(10 10 10 / 4%);
-  }
-</style>

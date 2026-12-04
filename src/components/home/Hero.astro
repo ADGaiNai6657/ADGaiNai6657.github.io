@@ -6,7 +6,7 @@ import { sitePath } from '../../lib/urls';
 
 const { title, description, aboutLink } = messages.home;
 ---
-<section class="flex min-w-0 flex-col justify-between gap-6 rounded-2xl border border-line bg-surface p-6 sm:col-span-2 sm:flex-row sm:items-end sm:p-10 lg:col-span-8 lg:min-h-72">
+<section class="flex min-w-0 flex-col justify-between gap-6 border border-line bg-surface p-6 sm:col-span-2 sm:flex-row sm:items-end sm:p-10 lg:col-span-8 lg:min-h-72">
   <div class="min-w-0">
     <p class="meta-label">{profile.identity}</p>
     <h1 class="hero-title display-title mt-4 text-ink">
@@ -19,7 +19,7 @@ const { title, description, aboutLink } = messages.home;
     </a>
   </div>
   <div class="flex shrink-0 items-center gap-2.5 text-muted sm:flex-col sm:gap-3">
-    <div class="flex size-10 items-center justify-center rounded-xl border border-line bg-page sm:size-16 lg:size-20" aria-hidden="true">
+    <div class="flex size-10 items-center justify-center border border-line bg-page sm:size-16 lg:size-20" aria-hidden="true">
       <UserRound class="size-5 sm:size-7 lg:size-8" stroke-width={1.5} />
     </div>
     <p class="font-mono text-[0.75rem] tracking-wide">{profile.avatar}</p>
