@@ -1,0 +1,18 @@
+---
+import { Mail, UserRound } from '@lucide/astro';
+import SectionPage from '../components/layout/SectionPage.astro';
+import InfoCard from '../components/ui/InfoCard.astro';
+import { profile } from '../data/profile';
+import { messages } from '../i18n/messages';
+---
+<SectionPage section="about">
+  <div class="grid gap-4 sm:grid-cols-2 sm:gap-5">
+    <InfoCard title={messages.home.aboutLink} icon={UserRound}>
+      <p>{profile.identity}</p>
+      <p>{profile.biography}</p>
+    </InfoCard>
+    <InfoCard title={messages.home.contact} icon={Mail}>
+      <p>{profile.contact}</p>
+    </InfoCard>
+  </div>
+</SectionPage>

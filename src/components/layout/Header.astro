@@ -1,0 +1,43 @@
+---
+import { Menu } from '@lucide/astro';
+import { messages, type Section } from '../../i18n/messages';
+import { sitePath } from '../../lib/urls';
+import ThemeToggle from '../ui/ThemeToggle.astro';
+import Navigation from './Navigation.astro';
+
+interface Props {
+  currentSection?: Section;
+}
+
+const { currentSection } = Astro.props;
+---
+<header class="relative z-10 border-b border-line bg-surface">
+  <div class="site-container header-inner flex min-h-16 items-center justify-between gap-3">
+    <a href={sitePath('/')} class="inline-flex min-h-11 shrink-0 items-center gap-2.5 font-semibold text-ink">
+      <img src={sitePath('/favicon.svg')} alt="" width="30" height="30" />
+      {messages.siteName}
+    </a>
+    <div class="desktop-nav hidden sm:block">
+      <Navigation currentSection={currentSection} />
+    </div>
+    <div class="header-actions flex items-center justify-end gap-2">
+      <ThemeToggle />
+      <details class="mobile-nav relative sm:hidden">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg border border-line text-muted" aria-label={messages.navigation.menu}>
+          <Menu size={20} aria-hidden="true" />
+        </summary>
+        <div class="mobile-panel absolute top-[calc(100%+0.5rem)] right-0 min-w-40 rounded-2xl border border-line bg-surface p-2 shadow-lg">
+          <Navigation currentSection={currentSection} />
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+  @media (min-width: 48rem) {
+    .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; min-height: 4.5rem; }
+    .header-inner > a { justify-self: start; }
+  }
+</style>

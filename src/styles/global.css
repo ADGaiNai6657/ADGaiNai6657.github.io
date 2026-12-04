@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+:root {
+  --light-page: #f6f8fb;
+  --light-surface: #fff;
+  --light-ink: #182230;
+  --light-muted: #475569;
+  --light-line: #d7dfe9;
+  --light-accent: #1d4ed8;
+  --light-accent-wash: #eaf1fc;
+
+  --dark-page: #10141d;
+  --dark-surface: #182130;
+  --dark-ink: #e6edf5;
+  --dark-muted: #a8b4c5;
+  --dark-line: #35465c;
+  --dark-accent: #93c5fd;
+  --dark-accent-wash: #22334d;
+}
+
+:root {
+  color-scheme: light;
+  --page: var(--light-page);
+  --surface: var(--light-surface);
+  --ink: var(--light-ink);
+  --muted: var(--light-muted);
+  --line: var(--light-line);
+  --accent: var(--light-accent);
+  --accent-wash: var(--light-accent-wash);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --page: var(--dark-page);
+    --surface: var(--dark-surface);
+    --ink: var(--dark-ink);
+    --muted: var(--dark-muted);
+    --line: var(--dark-line);
+    --accent: var(--dark-accent);
+    --accent-wash: var(--dark-accent-wash);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: var(--dark-page);
+  --surface: var(--dark-surface);
+  --ink: var(--dark-ink);
+  --muted: var(--dark-muted);
+  --line: var(--dark-line);
+  --accent: var(--dark-accent);
+  --accent-wash: var(--dark-accent-wash);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-wash: var(--accent-wash);
+  --font-sans: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.site-container {
+  width: min(100% - 2rem, 72.5rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 40rem) {
+  .site-container { width: min(100% - 3rem, 72.5rem); }
+}
+
+@media (min-width: 64rem) {
+  .site-container { width: min(100% - 4rem, 72.5rem); }
+}

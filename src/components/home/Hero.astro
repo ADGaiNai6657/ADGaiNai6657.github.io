@@ -1,0 +1,31 @@
+---
+import { UserRound } from '@lucide/astro';
+import { profile } from '../../data/profile';
+import { messages, sectionPaths } from '../../i18n/messages';
+import { sitePath } from '../../lib/urls';
+
+const { title, description, aboutLink } = messages.home;
+---
+<section class="flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-line bg-surface p-6 sm:col-span-2 sm:flex-row sm:items-center sm:p-10 lg:col-span-8 lg:min-h-72">
+  <div class="min-w-0">
+    <p class="text-sm font-medium text-muted">{profile.identity}</p>
+    <h1 class="hero-title mt-2 font-bold text-ink">{title.main}<span class="text-accent">{title.accent}</span></h1>
+    <p class="mt-3 text-base text-muted sm:mt-4 sm:text-lg">{description}</p>
+    <a class="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent sm:mt-4" href={sitePath(sectionPaths.about)}>
+      {aboutLink}
+    </a>
+  </div>
+  <div class="flex shrink-0 items-center gap-2.5 text-muted sm:flex-col sm:gap-3">
+    <div class="flex size-10 items-center justify-center rounded-xl border border-line bg-page sm:size-16 lg:size-20" aria-hidden="true">
+      <UserRound class="size-5 sm:size-7 lg:size-8" stroke-width={1.5} />
+    </div>
+    <p class="text-sm">{profile.avatar}</p>
+  </div>
+</section>
+
+<style>
+  .hero-title {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.18;
+  }
+</style>

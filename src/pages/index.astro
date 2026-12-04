@@ -1,0 +1,10 @@
+---
+import BentoGrid from '../components/home/BentoGrid.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { messages } from '../i18n/messages';
+
+const { title, description } = messages.home;
+---
+<BaseLayout title={title.main + title.accent} description={description} currentSection="home">
+  <BentoGrid />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { messages, sectionPaths, type Section } from '../../i18n/messages';
+import { sitePath } from '../../lib/urls';
+
+interface Props {
+  currentSection?: Section;
+}
+
+const { currentSection } = Astro.props;
+const sections = Object.keys(sectionPaths) as Section[];
+---
+<nav aria-label={messages.navigation.label}>
+  <ul class="nav-links flex gap-1">
+    {sections.map((section) => (
+      <li>
+        <a
+          href={sitePath(sectionPaths[section])}
+          aria-current={section === currentSection ? 'page' : undefined}
+          class="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted hover:bg-accent-wash hover:text-accent aria-[current=page]:bg-accent-wash aria-[current=page]:text-accent"
+        >
+          {messages.navigation.sections[section]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  @media (max-width: 39.999rem) {
+    .nav-links { flex-direction: column; }
+  }
+</style>

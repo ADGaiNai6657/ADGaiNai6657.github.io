@@ -1,0 +1,48 @@
+---
+import { BookOpen, Compass, FlaskConical, GitFork, Layers, Mail } from '@lucide/astro';
+import { profile } from '../../data/profile';
+import { messages, sectionPaths } from '../../i18n/messages';
+import { sitePath } from '../../lib/urls';
+import InfoCard from '../ui/InfoCard.astro';
+import Hero from './Hero.astro';
+
+const { home, pages } = messages;
+---
+<div class="bento-grid grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 sm:gap-5 sm:py-9 lg:grid-cols-12 lg:gap-6 lg:py-12">
+  <Hero />
+  <InfoCard title={home.researchFocus} icon={Compass} class="lg:col-span-4">
+    <p>{profile.research}</p>
+  </InfoCard>
+  <InfoCard title={home.featuredProjects} icon={Layers} link={{ href: sitePath(sectionPaths.project), label: home.projectLink }} class="lg:col-span-4 lg:min-h-48">
+    <p>{pages.project.empty}</p>
+  </InfoCard>
+  <InfoCard title={home.recentBlog} icon={BookOpen} link={{ href: sitePath(sectionPaths.blog), label: home.blogLink }} class="lg:col-span-4 lg:min-h-48">
+    <p>{pages.blog.empty}</p>
+  </InfoCard>
+  <InfoCard title={home.recentResearch} icon={FlaskConical} link={{ href: sitePath(sectionPaths.research), label: home.researchLink }} class="lg:col-span-4 lg:min-h-48">
+    <p>{pages.research.empty}</p>
+  </InfoCard>
+  <InfoCard title={home.github} icon={GitFork} class="lg:col-span-8">
+    <dl class="grid gap-2 lg:grid-cols-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-2 rounded-lg bg-page px-3 py-2">
+        <dt class="font-medium text-ink">{profile.githubProfile}</dt>
+        <dd class="text-sm">{profile.githubStatus}</dd>
+      </div>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-2 rounded-lg bg-page px-3 py-2">
+        <dt class="font-medium text-ink">{profile.githubRepositories}</dt>
+        <dd class="text-sm">{profile.githubStatus}</dd>
+      </div>
+    </dl>
+  </InfoCard>
+  <InfoCard title={home.contact} icon={Mail} class="lg:col-span-4">
+    <p>{profile.contact}</p>
+  </InfoCard>
+</div>
+
+<style>
+  .bento-grid > :global(section) {
+    border-radius: 1.5rem;
+    border-color: color-mix(in srgb, var(--line) 64%, var(--surface));
+    box-shadow: 0 5px 16px rgb(12 24 45 / 6%);
+  }
+</style>

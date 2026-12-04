@@ -1,0 +1,75 @@
+---
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { defaultLocale, messages, type Section } from '../i18n/messages';
+import { sitePath } from '../lib/urls';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  currentSection?: Section;
+}
+
+const { title, description, currentSection } = Astro.props;
+---
+<!doctype html>
+<html lang={defaultLocale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
+    <title>{title} | {messages.siteName}</title>
+    <script is:inline>
+      (() => {
+        const key = 'site-theme';
+        const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
+        let preference = 'system';
+
+        try {
+          const stored = window.localStorage.getItem(key);
+          if (stored === 'light' || stored === 'dark') preference = stored;
+        } catch {
+          // Theme selection remains available for the current page.
+        }
+
+        const applyTheme = () => {
+          document.documentElement.dataset.theme =
+            preference === 'system' ? (darkMode.matches ? 'dark' : 'light') : preference;
+        };
+
+        applyTheme();
+        darkMode.addEventListener('change', applyTheme);
+
+        document.addEventListener('DOMContentLoaded', () => {
+          const select = document.querySelector('[data-theme-select]');
+          if (!(select instanceof HTMLSelectElement)) return;
+
+          select.value = preference;
+          select.closest('label')?.removeAttribute('hidden');
+          select.addEventListener('change', () => {
+            preference = select.value;
+            applyTheme();
+
+            try {
+              window.localStorage.setItem(key, preference);
+            } catch {
+              // The in-memory preference still controls the current page.
+            }
+          });
+        }, { once: true });
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-accent">
+      {messages.navigation.skip}
+    </a>
+    <Header currentSection={currentSection} />
+    <main id="main-content" class="site-container flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

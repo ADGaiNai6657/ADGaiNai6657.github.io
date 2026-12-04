@@ -1,0 +1,22 @@
+---
+import { ChevronDown, Monitor } from '@lucide/astro';
+import { messages } from '../../i18n/messages';
+---
+<label class="theme-picker relative items-center rounded-lg border border-line text-muted" hidden>
+  <Monitor size={16} aria-hidden="true" class="pointer-events-none absolute left-2.5" />
+  <select
+    data-theme-select
+    aria-label={messages.theme.label}
+    class="min-h-11 w-full cursor-pointer appearance-none rounded-lg bg-transparent pr-7 pl-8 text-sm"
+  >
+    <option value="system">{messages.theme.system}</option>
+    <option value="light">{messages.theme.light}</option>
+    <option value="dark">{messages.theme.dark}</option>
+  </select>
+  <ChevronDown size={13} aria-hidden="true" class="pointer-events-none absolute right-2" />
+</label>
+
+<style>
+  .theme-picker:not([hidden]) { display: flex; }
+  option { background: var(--surface); color: var(--ink); }
+</style>
