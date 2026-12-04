@@ -1,56 +1,67 @@
 @import 'tailwindcss';
 
-:root {
-  --light-page: #f6f8fb;
-  --light-surface: #fff;
-  --light-ink: #182230;
-  --light-muted: #475569;
-  --light-line: #d7dfe9;
-  --light-accent: #1d4ed8;
-  --light-accent-wash: #eaf1fc;
-
-  --dark-page: #10141d;
-  --dark-surface: #182130;
-  --dark-ink: #e6edf5;
-  --dark-muted: #a8b4c5;
-  --dark-line: #35465c;
-  --dark-accent: #93c5fd;
-  --dark-accent-wash: #22334d;
-}
+/*
+ * Design language: Swiss International Style (reduced, web-adapted).
+ * One accent only (International Klein Blue), neutral warm greys,
+ * hairline rules, sans-serif type with an extreme size/weight contrast.
+ * Radii follow docs/architecture.md: home 24px, other cards 16px,
+ * controls 8px — kept intentionally (mixed mode, not full square).
+ */
 
 :root {
+  /* Swiss raw palette · light */
+  --swiss-paper: #fafaf8;
+  --swiss-ink: #0a0a0a;
+  --swiss-grey-1: #f0f0ee;
+  --swiss-grey-2: #d4d4d2;
+  --swiss-grey-3: #737373;
+  --swiss-accent: #002fa7;
+  --swiss-accent-on: #ffffff;
+  --swiss-accent-bright: #5b7bff;
+
+  /* Swiss raw palette · dark */
+  --swiss-paper-dark: #0a0a0a;
+  --swiss-surface-dark: #141414;
+  --swiss-ink-dark: #fafaf8;
+  --swiss-grey-dark: #a3a3a3;
+  --swiss-line-dark: #2a2a2a;
+  --swiss-wash-dark: #1b1b1b;
+
   color-scheme: light;
-  --page: var(--light-page);
-  --surface: var(--light-surface);
-  --ink: var(--light-ink);
-  --muted: var(--light-muted);
-  --line: var(--light-line);
-  --accent: var(--light-accent);
-  --accent-wash: var(--light-accent-wash);
+  --page: var(--swiss-paper);
+  --surface: #ffffff;
+  --ink: var(--swiss-ink);
+  --muted: var(--swiss-grey-3);
+  --line: var(--swiss-grey-2);
+  --accent: var(--swiss-accent);
+  --accent-wash: var(--swiss-grey-1);
+  --accent-on: var(--swiss-accent-on);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --page: var(--dark-page);
-    --surface: var(--dark-surface);
-    --ink: var(--dark-ink);
-    --muted: var(--dark-muted);
-    --line: var(--dark-line);
-    --accent: var(--dark-accent);
-    --accent-wash: var(--dark-accent-wash);
+    --page: var(--swiss-paper-dark);
+    --surface: var(--swiss-surface-dark);
+    --ink: var(--swiss-ink-dark);
+    --muted: var(--swiss-grey-dark);
+    --line: var(--swiss-line-dark);
+    --accent: var(--swiss-accent-bright);
+    --accent-wash: var(--swiss-wash-dark);
+    --accent-on: #0a0a0a;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: var(--dark-page);
-  --surface: var(--dark-surface);
-  --ink: var(--dark-ink);
-  --muted: var(--dark-muted);
-  --line: var(--dark-line);
-  --accent: var(--dark-accent);
-  --accent-wash: var(--dark-accent-wash);
+  --page: var(--swiss-paper-dark);
+  --surface: var(--swiss-surface-dark);
+  --ink: var(--swiss-ink-dark);
+  --muted: var(--swiss-grey-dark);
+  --line: var(--swiss-line-dark);
+  --accent: var(--swiss-accent-bright);
+  --accent-wash: var(--swiss-wash-dark);
+  --accent-on: #0a0a0a;
 }
 
 @theme inline {
@@ -61,7 +72,13 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-wash: var(--accent-wash);
-  --font-sans: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --color-accent-on: var(--accent-on);
+  --font-sans:
+    'Inter', 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB',
+    'Source Han Sans SC', 'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui,
+    -apple-system, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 body {
@@ -69,11 +86,52 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-on);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Swiss mono meta label: kicker / eyebrow text. */
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Short accent rule used to anchor a title block. */
+.accent-rule {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.display-title {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
 .site-container {

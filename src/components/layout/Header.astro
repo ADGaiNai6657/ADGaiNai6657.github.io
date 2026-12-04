@@ -11,10 +11,11 @@ interface Props {
 
 const { currentSection } = Astro.props;
 ---
-<header class="relative z-10 border-b border-line bg-surface">
+<header class="relative z-10 border-b border-line bg-page">
   <div class="site-container header-inner flex min-h-16 items-center justify-between gap-3">
-    <a href={sitePath('/')} class="inline-flex min-h-11 shrink-0 items-center gap-2.5 font-semibold text-ink">
-      <img src={sitePath('/favicon.svg')} alt="" width="30" height="30" />
+    <a href={sitePath('/')} class="inline-flex min-h-11 shrink-0 items-center gap-2.5 font-semibold tracking-tight text-ink">
+      <span class="inline-block size-2 bg-accent" aria-hidden="true"></span>
+      <img src={sitePath('/favicon.svg')} alt="" width="28" height="28" />
       {messages.siteName}
     </a>
     <div class="desktop-nav hidden sm:block">

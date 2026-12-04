@@ -10,13 +10,13 @@ const { currentSection } = Astro.props;
 const sections = Object.keys(sectionPaths) as Section[];
 ---
 <nav aria-label={messages.navigation.label}>
-  <ul class="nav-links flex gap-1">
+  <ul class="nav-links flex gap-2">
     {sections.map((section) => (
       <li>
         <a
           href={sitePath(sectionPaths[section])}
           aria-current={section === currentSection ? 'page' : undefined}
-          class="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted hover:bg-accent-wash hover:text-accent aria-[current=page]:bg-accent-wash aria-[current=page]:text-accent"
+          class="flex min-h-11 items-center border-b-2 border-transparent px-3 text-[0.8125rem] font-medium tracking-[0.14em] text-muted uppercase hover:text-ink aria-[current=page]:border-accent aria-[current=page]:text-ink"
         >
           {messages.navigation.sections[section]}
         </a>
