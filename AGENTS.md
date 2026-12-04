@@ -55,6 +55,14 @@ Use clearly identified placeholders when information is missing.
 - Consistent spacing, typography, colors, and components.
 - Avoid unnecessary animations and visual clutter.
 
+For future pages, consult the `guizang-ppt-skill` as a visual design
+reference. Start with its Swiss Style principles for this site,
+including sans-serif typography, a single accent color, grid alignment,
+and generous whitespace. Apply these principles within the existing
+Astro layouts and responsive, light and dark theme requirements.
+Use slide navigation, presenter tools, and other presentation features
+only when the user requests a slide deck.
+
 ## 5. Development Workflow
 
 Before implementing a new phase:

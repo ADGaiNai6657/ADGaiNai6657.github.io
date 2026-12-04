@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import ArticleNavigation from '../../components/content/ArticleNavigation.astro';
+import { messages } from '../../i18n/messages';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { entryPath, getPublicEntries, relatedBlogEntries } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getPublicEntries('blog');
+  return entries.map((entry, index) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      previous: entries[index + 1],
+      next: entries[index - 1],
+      related: relatedBlogEntries(entry, entries),
+    },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry, previous, next, related } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
+const readingMinutes: unknown = remarkPluginFrontmatter.readingMinutes;
+---
+<ArticleLayout
+  entry={entry}
+  label={messages.content.categories[entry.data.category]}
+  headings={headings}
+  minutes={typeof readingMinutes === 'number' ? readingMinutes : undefined}
+>
+  <Content />
+  <Fragment slot="after">
+    <ArticleNavigation previous={previous} next={next} />
+    {related.length > 0 && (
+      <section class="mt-10 border-t border-line pt-6">
+        <h2 class="text-xl font-medium">{messages.content.relatedArticles}</h2>
+        <ul class="mt-3 space-y-2">
+          {related.map((article) => (
+            <li><a href={entryPath(article)} class="text-accent underline underline-offset-4">{article.data.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </Fragment>
+</ArticleLayout>

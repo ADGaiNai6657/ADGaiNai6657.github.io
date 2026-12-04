@@ -13,7 +13,7 @@
   --swiss-ink: #0a0a0a;
   --swiss-grey-1: #f0f0ee;
   --swiss-grey-2: #d4d4d2;
-  --swiss-grey-3: #737373;
+  --swiss-grey-3: #626262;
   --swiss-accent: #002fa7;
   --swiss-accent-on: #ffffff;
   --swiss-accent-bright: #5b7bff;
@@ -32,6 +32,7 @@
   --ink: var(--swiss-ink);
   --muted: var(--swiss-grey-3);
   --line: var(--swiss-grey-2);
+  --control: #858585;
   --accent: var(--swiss-accent);
   --accent-wash: var(--swiss-grey-1);
   --accent-on: var(--swiss-accent-on);
@@ -45,6 +46,7 @@
     --ink: var(--swiss-ink-dark);
     --muted: var(--swiss-grey-dark);
     --line: var(--swiss-line-dark);
+    --control: #727272;
     --accent: var(--swiss-accent-bright);
     --accent-wash: var(--swiss-wash-dark);
     --accent-on: #0a0a0a;
@@ -58,6 +60,7 @@
   --ink: var(--swiss-ink-dark);
   --muted: var(--swiss-grey-dark);
   --line: var(--swiss-line-dark);
+  --control: #727272;
   --accent: var(--swiss-accent-bright);
   --accent-wash: var(--swiss-wash-dark);
   --accent-on: #0a0a0a;
@@ -69,6 +72,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-control: var(--control);
   --color-accent: var(--accent);
   --color-accent-wash: var(--accent-wash);
   --color-accent-on: var(--accent-on);

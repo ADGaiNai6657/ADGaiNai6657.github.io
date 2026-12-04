@@ -1,0 +1,15 @@
+---
+import { Search } from '@lucide/astro';
+import { messages } from '../../i18n/messages';
+import { sitePath } from '../../lib/urls';
+
+const href = sitePath('/search/');
+---
+<a
+  href={href}
+  aria-label={messages.navigation.search}
+  aria-current={Astro.url.pathname === href ? 'page' : undefined}
+  class="flex size-11 shrink-0 items-center justify-center border border-control text-muted hover:text-accent aria-[current=page]:text-accent"
+>
+  <Search size={20} aria-hidden="true" />
+</a>

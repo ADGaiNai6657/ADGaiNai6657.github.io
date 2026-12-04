@@ -2,11 +2,18 @@
 import { BookOpen, Compass, FlaskConical, GitFork, Layers, Mail } from '@lucide/astro';
 import { profile } from '../../data/profile';
 import { messages, sectionPaths } from '../../i18n/messages';
+import { getPublicEntries, getResearchEntries } from '../../lib/content';
 import { sitePath } from '../../lib/urls';
 import InfoCard from '../ui/InfoCard.astro';
 import Hero from './Hero.astro';
+import RecentEntries from './RecentEntries.astro';
 
 const { home, pages } = messages;
+const [blog, { entries: research }, projects] = await Promise.all([
+  getPublicEntries('blog'),
+  getResearchEntries(),
+  getPublicEntries('projects'),
+]);
 ---
 <div class="bento-grid grid grid-cols-1 gap-4 py-6 sm:grid-cols-2 sm:gap-5 sm:py-9 lg:grid-cols-12 lg:gap-6 lg:py-12">
   <Hero />
@@ -14,13 +21,13 @@ const { home, pages } = messages;
     <p>{profile.research}</p>
   </InfoCard>
   <InfoCard title={home.featuredProjects} icon={Layers} link={{ href: sitePath(sectionPaths.project), label: home.projectLink }} class="lg:col-span-4 lg:min-h-48">
-    <p>{pages.project.empty}</p>
+    <RecentEntries entries={projects.filter(({ data }) => data.featured)} empty={pages.project.empty} />
   </InfoCard>
   <InfoCard title={home.recentBlog} icon={BookOpen} link={{ href: sitePath(sectionPaths.blog), label: home.blogLink }} class="lg:col-span-4 lg:min-h-48">
-    <p>{pages.blog.empty}</p>
+    <RecentEntries entries={blog} empty={pages.blog.empty} />
   </InfoCard>
   <InfoCard title={home.recentResearch} icon={FlaskConical} link={{ href: sitePath(sectionPaths.research), label: home.researchLink }} class="lg:col-span-4 lg:min-h-48">
-    <p>{pages.research.empty}</p>
+    <RecentEntries entries={research} empty={pages.research.empty} />
   </InfoCard>
   <InfoCard title={home.github} icon={GitFork} class="lg:col-span-8">
     <dl class="grid gap-2 lg:grid-cols-2">

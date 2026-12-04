@@ -1,0 +1,18 @@
+---
+import { messages } from '../../i18n/messages';
+import { formatContentDate } from '../../lib/content';
+
+interface Props {
+  publishedAt: string;
+  updatedAt?: string;
+  minutes?: number;
+}
+
+const { publishedAt, updatedAt, minutes } = Astro.props;
+const { published, updated } = messages.content;
+---
+<ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+  <li>{published} <time datetime={publishedAt}>{formatContentDate(publishedAt)}</time></li>
+  {updatedAt && <li>{updated} <time datetime={updatedAt}>{formatContentDate(updatedAt)}</time></li>}
+  {minutes !== undefined && <li>{messages.content.minutes(minutes)}</li>}
+</ul>

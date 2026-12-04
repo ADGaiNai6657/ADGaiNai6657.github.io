@@ -3,6 +3,7 @@ import { Menu } from '@lucide/astro';
 import { messages, type Section } from '../../i18n/messages';
 import { sitePath } from '../../lib/urls';
 import ThemeToggle from '../ui/ThemeToggle.astro';
+import SearchLink from '../ui/SearchLink.astro';
 import Navigation from './Navigation.astro';
 
 interface Props {
@@ -12,19 +13,19 @@ interface Props {
 const { currentSection } = Astro.props;
 ---
 <header class="relative z-10 border-b border-line bg-page">
-  <div class="site-container header-inner flex min-h-16 items-center justify-between gap-3">
+  <div class="site-container header-inner flex min-h-16 items-center justify-between gap-2">
     <a href={sitePath('/')} class="inline-flex min-h-11 shrink-0 items-center gap-2.5 font-semibold tracking-tight text-ink">
-      <span class="inline-block size-2 bg-accent" aria-hidden="true"></span>
-      <img src={sitePath('/favicon.svg')} alt="" width="28" height="28" />
+      <img src={sitePath('/favicon.svg')} alt="" width="28" height="28" class="hidden min-[400px]:block" />
       {messages.siteName}
     </a>
-    <div class="desktop-nav hidden sm:block">
+    <div class="desktop-nav hidden md:block">
       <Navigation currentSection={currentSection} />
     </div>
-    <div class="header-actions flex items-center justify-end gap-2">
+    <div class="header-actions flex items-center justify-end gap-1 sm:gap-2">
+      <SearchLink />
       <ThemeToggle />
-      <details class="mobile-nav relative sm:hidden">
-        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-line text-muted" aria-label={messages.navigation.menu}>
+      <details class="mobile-nav relative md:hidden">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-control text-muted" aria-label={messages.navigation.menu}>
           <Menu size={20} aria-hidden="true" />
         </summary>
         <div class="mobile-panel absolute top-[calc(100%+0.5rem)] right-0 min-w-40 border border-line bg-surface p-2">

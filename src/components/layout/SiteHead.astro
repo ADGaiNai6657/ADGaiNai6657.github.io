@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { defaultLocale, messages } from '../../i18n/messages';
+import { sitePath } from '../../lib/urls';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  cover?: { image: ImageMetadata; alt: string };
+  article?: { publishedAt: string; updatedAt?: string };
+}
+
+const { title, description, noindex, cover, article } = Astro.props;
+const fullTitle = `${title} | ${messages.siteName}`;
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const socialImage = canonical && cover
+  ? await getImage({ src: cover.image, width: Math.min(1200, cover.image.width), format: 'webp' })
+  : undefined;
+const rssUrl = Astro.site && new URL(sitePath('/rss.xml'), Astro.site);
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+{canonical && <link rel="canonical" href={canonical.href} />}
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={defaultLocale.replace('-', '_')} />
+<meta property="og:site_name" content={messages.siteName} />
+{canonical && <meta property="og:url" content={canonical.href} />}
+{canonical && socialImage && cover && (
+  <>
+    <meta property="og:image" content={new URL(socialImage.src, canonical).href} />
+    <meta property="og:image:alt" content={cover.alt} />
+  </>
+)}
+{article && <meta property="article:published_time" content={`${article.publishedAt}T00:00:00Z`} />}
+{article?.updatedAt && <meta property="article:modified_time" content={`${article.updatedAt}T00:00:00Z`} />}
+{rssUrl && <link rel="alternate" type="application/rss+xml" title={messages.navigation.rss} href={rssUrl.href} />}

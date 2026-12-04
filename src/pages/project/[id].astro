@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import TagList from '../../components/content/TagList.astro';
+import { messages } from '../../i18n/messages';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getPublicEntries } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getPublicEntries('projects');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { status, type, stack, repositoryUrl, demoUrl } = entry.data;
+const labels = messages.content;
+---
+<ArticleLayout entry={entry} label={labels.projectStatuses[status]} headings={headings}>
+  <div slot="metadata" class="mb-8 grid gap-4 border border-line bg-surface p-5 sm:p-6">
+    <dl class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm text-muted">{labels.type}</dt>
+        <dd class="[overflow-wrap:anywhere]">{type}</dd>
+      </div>
+      {stack.length > 0 && (
+        <div>
+          <dt class="mb-1 text-sm text-muted">{labels.stack}</dt>
+          <dd><TagList label={labels.stack} tags={stack} /></dd>
+        </div>
+      )}
+    </dl>
+    {(repositoryUrl || demoUrl) && (
+      <ul class="flex flex-wrap gap-x-5 text-sm font-medium text-accent">
+        {repositoryUrl && <li><a class="inline-flex min-h-11 items-center underline underline-offset-4" href={repositoryUrl}>{labels.repository}</a></li>}
+        {demoUrl && <li><a class="inline-flex min-h-11 items-center underline underline-offset-4" href={demoUrl}>{labels.demo}</a></li>}
+      </ul>
+    )}
+  </div>
+  <Content />
+</ArticleLayout>

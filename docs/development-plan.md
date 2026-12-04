@@ -31,7 +31,7 @@
 - **任务**　定义三套集合和共享 Schema 规则。实现 Blog 分类标签、Research 三类清单及元数据、Project 状态和类型筛选。实现详情、空态、TOC、公开内容排序与首页聚合。编写作者可复用的 frontmatter 说明或样例，记录图片与链接写法。
 - **涉及文件**　`src/content.config.ts`、`src/content/{blog,research,projects}/`、`src/lib/content.ts`、`src/pages/{blog,research,project}/`、`src/layouts/{Article,Research,Project}Layout.astro`、`src/components/{content,research,project,home}/`。
 - **前置依赖**　P1。以明确标记的隔离样本验证结构，正式内容依赖站主确认。
-- **验收**　新增合法 Markdown 可生成对应页面，无需改页面代码。MDX 能生成同等详情。错误元数据被拒绝，草稿不会混入公开列表、首页或详情。相同日期排序稳定。TOC 和筛选可操作。见 P2 清单。
+- **验收**　新增合法 Markdown 可生成对应页面，无需改页面代码。MDX 能生成同等详情。错误元数据被拒绝，草稿不会混入公开列表、首页或详情。相同日期排序稳定。TOC 和筛选可操作。Blog 阅读时间与上下篇按本阶段要求提前交付，Research 可关联公开实验。见 [内容编写指南](content-authoring.md) 与 P2 清单。
 - **风险**　重复 ID、日期解析、空集合、草稿泄漏、图片路径和重复标题锚点。使用正反样本与空集合构建检查。
 
 ## P3 技术阅读体验

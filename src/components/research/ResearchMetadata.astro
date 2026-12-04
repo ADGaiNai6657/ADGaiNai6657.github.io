@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { messages } from '../../i18n/messages';
+import { entryPath } from '../../lib/content';
+
+interface Props {
+  data: CollectionEntry<'research'>['data'];
+  relatedExperiments: CollectionEntry<'research'>[];
+}
+
+const { data, relatedExperiments } = Astro.props;
+const labels = messages.content;
+const { paper, experiment, repositoryUrl } = data;
+const fields = [
+  { name: labels.paperTitle, value: paper?.title },
+  { name: labels.authors, value: paper?.authors?.join('、') },
+  { name: labels.venue, value: paper?.venue },
+  { name: labels.datasets, value: experiment?.datasets?.join('、') },
+  { name: labels.environment, value: experiment?.environment },
+].filter(({ value }) => value);
+const metrics = experiment?.metrics ?? [];
+const doiUrl = paper?.doi && `https://doi.org/${paper.doi.split('/').map(encodeURIComponent).join('/')}`;
+---
+{(fields.length > 0 || paper?.doi || paper?.sourceUrl || repositoryUrl || metrics.length > 0 || relatedExperiments.length > 0) && (
+  <dl class="mb-8 grid gap-4 border border-line bg-surface p-5 break-words sm:grid-cols-2 sm:p-6">
+    {fields.map(({ name, value }) => (
+      <div>
+        <dt class="text-sm text-muted">{name}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+    {doiUrl && (
+      <div>
+        <dt class="text-sm text-muted">{labels.doi}</dt>
+        <dd><a class="text-accent underline underline-offset-4" href={doiUrl}>{paper?.doi}</a></dd>
+      </div>
+    )}
+    {paper?.sourceUrl && (
+      <div>
+        <dt class="text-sm text-muted">{labels.source}</dt>
+        <dd><a class="text-accent underline underline-offset-4" href={paper.sourceUrl}>{paper.sourceUrl}</a></dd>
+      </div>
+    )}
+    {repositoryUrl && (
+      <div>
+        <dt class="text-sm text-muted">{labels.repository}</dt>
+        <dd><a class="text-accent underline underline-offset-4" href={repositoryUrl}>{repositoryUrl}</a></dd>
+      </div>
+    )}
+    {metrics.length > 0 && (
+      <div class="sm:col-span-2">
+        <dt class="text-sm text-muted">{labels.metrics}</dt>
+        <dd>
+          <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+            {metrics.map(({ name, value, unit }) => <li><span class="font-medium">{name}</span> {value}{unit ? ` ${unit}` : ''}</li>)}
+          </ul>
+        </dd>
+      </div>
+    )}
+    {relatedExperiments.length > 0 && (
+      <div class="sm:col-span-2">
+        <dt class="text-sm text-muted">{labels.relatedExperiments}</dt>
+        <dd>
+          <ul class="mt-1">
+            {relatedExperiments.map((entry) => <li><a class="text-accent underline underline-offset-4" href={entryPath(entry)}>{entry.data.title}</a></li>)}
+          </ul>
+        </dd>
+      </div>
+    )}
+  </dl>
+)}

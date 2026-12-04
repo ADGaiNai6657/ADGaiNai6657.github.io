@@ -1,4 +1,35 @@
 ---
 import SectionPage from '../../components/layout/SectionPage.astro';
+import EntryCard from '../../components/content/EntryCard.astro';
+import FilteredList from '../../components/content/FilteredList.astro';
+import { blogCategories } from '../../data/content-options';
+import { defaultLocale, messages } from '../../i18n/messages';
+import { getPublicEntries } from '../../lib/content';
+
+const entries = await getPublicEntries('blog');
+const { category, tag, categories } = messages.content;
+const tags = [...new Set(entries.flatMap(({ data }) => data.tags))].sort((a, b) => a.localeCompare(b, defaultLocale));
+const filters = [
+  {
+    key: 'category', label: category,
+    options: blogCategories.map((value) => ({ value, label: categories[value] })),
+  },
+  {
+    key: 'tag', label: tag,
+    options: tags.map((value) => ({ value, label: value })),
+  },
+];
 ---
-<SectionPage section="blog" />
+<SectionPage section="blog" empty={entries.length === 0}>
+  {entries.length > 0 && (
+    <FilteredList filters={filters}>
+      <ul class="grid gap-4">
+        {entries.map((entry) => (
+          <li data-filter-values={JSON.stringify({ category: [entry.data.category], tag: entry.data.tags })}>
+            <EntryCard entry={entry} label={categories[entry.data.category]} />
+          </li>
+        ))}
+      </ul>
+    </FilteredList>
+  )}
+</SectionPage>

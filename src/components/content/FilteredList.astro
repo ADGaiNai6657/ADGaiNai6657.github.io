@@ -1,0 +1,60 @@
+---
+import { messages } from '../../i18n/messages';
+
+interface Props {
+  filters: { key: string; label: string; options: { value: string; label: string }[] }[];
+}
+
+const { filters } = Astro.props;
+const { all, reset, noMatches } = messages.content;
+---
+<div data-filter-list>
+  <form data-filter-controls hidden class="mb-6 flex-wrap items-end gap-4 border-b border-line pb-5">
+    {filters.map(({ key, label, options }) => (
+      <label class="grid min-w-0 max-w-full basis-36 grid-cols-[minmax(0,1fr)] gap-1 text-sm font-medium text-muted">
+        {label}
+        <select name={key} aria-label={label} class="min-h-11 w-full min-w-0 truncate border border-control bg-surface px-2 text-ink">
+          <option value="">{all}</option>
+          {options.map(({ value, label }) => <option value={value}>{label}</option>)}
+        </select>
+      </label>
+    ))}
+    <button type="reset" class="min-h-11 cursor-pointer px-2 text-sm font-medium text-accent underline underline-offset-4">{reset}</button>
+  </form>
+  <p data-filter-empty role="status" hidden class="border border-dashed border-line px-5 py-8 text-muted">{noMatches}</p>
+  <slot />
+</div>
+
+<style>
+  [data-filter-controls]:not([hidden]) { display: flex; }
+</style>
+
+<script>
+  for (const list of document.querySelectorAll('[data-filter-list]')) {
+    const form = list.querySelector<HTMLFormElement>('[data-filter-controls]');
+    const empty = list.querySelector<HTMLElement>('[data-filter-empty]');
+    if (!form || !empty) continue;
+
+    const selects = [...form.querySelectorAll('select')];
+    const entries = [...list.querySelectorAll<HTMLElement>('[data-filter-values]')].map((element) => ({
+      element,
+      values: JSON.parse(element.dataset.filterValues ?? '{}') as Record<string, string[]>,
+    }));
+
+    function applyFilters() {
+      let hasMatches = false;
+      for (const { element, values } of entries) {
+        const matches = selects.every(({ name, value }) => !value || values[name]?.includes(value));
+        element.hidden = !matches;
+        hasMatches ||= matches;
+      }
+      if (empty) empty.hidden = hasMatches;
+    }
+
+    form.addEventListener('change', applyFilters);
+    form.addEventListener('reset', () => setTimeout(applyFilters, 0));
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.hidden = false;
+    applyFilters();
+  }
+</script>

@@ -1,0 +1,164 @@
+---
+import { messages } from '../i18n/messages';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublicEntries, getResearchEntries } from '../lib/content';
+import { sitePath } from '../lib/urls';
+
+const copy = messages.search;
+const [blog, projects, research] = await Promise.all([
+  getPublicEntries('blog'),
+  getPublicEntries('projects'),
+  getResearchEntries(),
+]);
+const hasEntries = blog.length + projects.length + research.entries.length > 0;
+---
+<BaseLayout title={copy.title} description={copy.description} noindex>
+  <div class="mx-auto max-w-[55rem] py-10 sm:py-14 lg:py-20">
+    <header class="mb-8 border-b border-line pb-8">
+      <span class="accent-rule mb-6"></span>
+      <h1 class="display-title text-[clamp(2rem,4.4vw,3.25rem)]">{copy.title}</h1>
+      <p class="mt-4 text-muted">{copy.description}</p>
+    </header>
+    {hasEntries ? (
+      <section data-site-search data-bundle={sitePath('/pagefind/pagefind.js')} data-base={sitePath('/')} data-copy={JSON.stringify(copy)}>
+        <form hidden class="search-form gap-3 sm:items-end">
+          <label class="grid min-w-0 flex-1 gap-1 text-sm font-medium text-muted">
+            {copy.label}
+            <input type="search" required name="q" class="min-h-11 w-full border border-control bg-surface px-3 text-base text-ink" />
+          </label>
+          <button type="submit" class="min-h-11 justify-self-start bg-accent px-5 text-sm font-medium text-accent-on">{copy.submit}</button>
+        </form>
+        <p data-search-status class="my-4 text-sm text-muted" role="status"></p>
+        <ul data-search-results class="divide-y divide-line border-line"></ul>
+        <button data-search-more type="button" hidden class="mt-4 min-h-11 border border-control px-4 text-sm font-medium text-accent disabled:opacity-50">{copy.more}</button>
+        <noscript><p class="text-muted">{copy.javascriptRequired}</p></noscript>
+      </section>
+    ) : (
+      <p class="border border-dashed border-line px-5 py-8 text-muted">{copy.noContent}</p>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .search-form:not([hidden]) { display: grid; }
+  @media (min-width: 40rem) {
+    .search-form:not([hidden]) { display: flex; }
+  }
+</style>
+
+<script>
+  interface PagefindData {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  }
+
+  interface PagefindModule {
+    options: (config: { baseUrl: string }) => Promise<void>;
+    search: (term: string) => Promise<{ results: SearchResult[] }>;
+  }
+  type SearchResult = { data: () => Promise<PagefindData> };
+
+  const panel = document.querySelector<HTMLElement>('[data-site-search]');
+  const form = panel?.querySelector<HTMLFormElement>('form');
+  const status = panel?.querySelector<HTMLElement>('[data-search-status]');
+  const list = panel?.querySelector<HTMLElement>('[data-search-results]');
+  const more = panel?.querySelector<HTMLButtonElement>('[data-search-more]');
+
+  if (panel && form && status && list && more) {
+    const copy = JSON.parse(panel.dataset.copy ?? '{}') as {
+      loading: string;
+      noResults: string;
+      failed: string;
+      results: string;
+    };
+    const { bundle, base = '/' } = panel.dataset;
+    const input = form.querySelector<HTMLInputElement>('input');
+    let search: Promise<PagefindModule> | undefined;
+    let currentSubmission = 0;
+    let results: SearchResult[] = [];
+    let offset = 0;
+    const batchSize = 20;
+
+    async function loadPagefind() {
+      const url = bundle ?? '';
+      const module = await import(/* @vite-ignore */ url) as PagefindModule;
+      await module.options({ baseUrl: base });
+      return module;
+    }
+
+    const appendBatch = async (submission: number, focusAddedResults = false) => {
+      const batch = results.slice(offset, offset + batchSize);
+      more.disabled = true;
+      status.textContent = copy.loading;
+      status.setAttribute('data-state', 'loading');
+      try {
+        const matches = await Promise.all(batch.map((result) => result.data()));
+        if (submission !== currentSubmission) return;
+
+        let firstAdded: HTMLAnchorElement | undefined;
+        for (const match of matches) {
+          const url = new URL(match.url, location.origin);
+          if (url.origin !== location.origin || !url.pathname.startsWith(base)) continue;
+
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          const excerpt = document.createElement('p');
+          item.className = 'py-4';
+          link.className = 'inline-flex min-h-11 items-center break-words text-lg font-medium text-accent underline underline-offset-4';
+          link.href = url.href;
+          link.textContent = match.meta.title || url.pathname;
+          excerpt.className = 'break-words text-sm text-muted';
+          excerpt.textContent = new DOMParser().parseFromString(match.excerpt, 'text/html').body.textContent;
+          item.append(link, excerpt);
+          list.append(item);
+          firstAdded ??= link;
+        }
+        offset += batch.length;
+        status.textContent = list.childElementCount
+          ? copy.results.replace('{shown}', String(list.childElementCount)).replace('{total}', String(results.length))
+          : copy.noResults;
+        status.setAttribute('data-state', list.childElementCount ? 'results' : 'empty');
+        if (focusAddedResults) firstAdded?.focus();
+      } catch {
+        if (submission !== currentSubmission) return;
+        status.textContent = copy.failed;
+        status.setAttribute('data-state', 'error');
+      } finally {
+        if (submission === currentSubmission) {
+          more.hidden = offset >= results.length;
+          more.disabled = false;
+        }
+      }
+    };
+
+    more.addEventListener('click', () => void appendBatch(currentSubmission, true));
+    form.hidden = false;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!input) return;
+      const term = input.value.trim();
+      const submission = ++currentSubmission;
+      results = [];
+      offset = 0;
+      list.replaceChildren();
+      more.hidden = true;
+      status.textContent = term ? copy.loading : '';
+      status.setAttribute('data-state', term ? 'loading' : 'idle');
+      if (!term) return;
+
+      try {
+        const module = await (search ??= loadPagefind());
+        const found = await module.search(term);
+        if (submission !== currentSubmission) return;
+        results = found.results;
+        await appendBatch(submission);
+      } catch {
+        search = undefined;
+        if (submission !== currentSubmission) return;
+        status.textContent = copy.failed;
+        status.setAttribute('data-state', 'error');
+      }
+    });
+  }
+</script>

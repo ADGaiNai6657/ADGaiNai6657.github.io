@@ -1,0 +1,15 @@
+---
+import { messages } from '../../i18n/messages';
+
+interface Props {
+  tags: readonly string[];
+  label?: string;
+}
+
+const { tags, label = messages.content.tag } = Astro.props;
+---
+{tags.length > 0 && (
+  <ul aria-label={label} class="flex flex-wrap gap-2 text-sm text-muted">
+    {tags.map((tag) => <li class="min-w-0 max-w-full bg-accent-wash px-2.5 py-0.5 [overflow-wrap:anywhere]">{tag}</li>)}
+  </ul>
+)}

@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry, CollectionKey } from 'astro:content';
+import { Image } from 'astro:assets';
+import ContentDates from '../components/content/ContentDates.astro';
+import TableOfContents from '../components/content/TableOfContents.astro';
+import TagList from '../components/content/TagList.astro';
+import { messages, sectionPaths } from '../i18n/messages';
+import { entrySection } from '../lib/content';
+import { sitePath } from '../lib/urls';
+import BaseLayout from './BaseLayout.astro';
+import 'katex/dist/katex.min.css';
+import '../styles/prose.css';
+
+interface Props {
+  entry: CollectionEntry<CollectionKey>;
+  label: string;
+  headings: { depth: number; slug: string; text: string }[];
+  minutes?: number;
+}
+
+const { entry, label, headings, minutes } = Astro.props;
+const section = entrySection(entry);
+const { title, description, publishedAt, updatedAt, cover, tags } = entry.data;
+const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+<BaseLayout title={title} description={description} currentSection={section} cover={cover} article={{ publishedAt, updatedAt }}>
+  <article data-pagefind-body class="mx-auto max-w-[64rem] py-9 sm:py-14">
+    <a data-pagefind-ignore href={sitePath(sectionPaths[section])} class="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">{messages.content.back[section]}</a>
+    <header class="mb-8 max-w-[45rem] border-b border-line pb-6 sm:mb-10">
+      <span class="accent-rule mt-2 mb-5"></span>
+      <p class="mb-3 text-sm font-medium text-accent">{label}</p>
+      <h1 data-pagefind-meta="title" class="display-title break-words text-[clamp(2rem,5vw,3.5rem)]">{title}</h1>
+      <p class="mt-4 break-words text-lg text-muted">{description}</p>
+      <div class="mt-5 space-y-3">
+        <ContentDates publishedAt={publishedAt} updatedAt={updatedAt} minutes={minutes} />
+        <TagList tags={tags} />
+      </div>
+    </header>
+    <div class:list={[contents.length > 0 && 'lg:grid lg:grid-cols-[minmax(0,45rem)_minmax(0,13.5rem)] lg:gap-8']}>
+      {contents.length > 0 && <TableOfContents headings={contents} />}
+      <div class="min-w-0 max-w-[45rem] lg:col-start-1 lg:row-start-1">
+        {cover && (
+          <Image
+            src={cover.image}
+            alt={cover.alt}
+            width={Math.min(cover.image.width, 1440)}
+            sizes="(min-width: 48rem) 720px, calc(100vw - 2rem)"
+            class="mb-8 h-auto max-w-full"
+          />
+        )}
+        {!cover && section === 'project' && (
+          <p data-pagefind-ignore class="mb-8 border border-dashed border-line bg-surface px-5 py-6 text-sm text-muted">{messages.content.noProjectCover}</p>
+        )}
+        <slot name="metadata" />
+        <div class="article-prose" data-content-links>
+          <slot />
+        </div>
+        {Astro.slots.has('after') && <div data-pagefind-ignore><slot name="after" /></div>}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

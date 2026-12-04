@@ -12,7 +12,7 @@
 | Shiki、Expressive Code | 使用 `astro-expressive-code` 0.44 系列的兼容补丁版，由其内置 Shiki 插件统一高亮，附加同系列的官方行号插件。使用内置复制、标题、行标记和双主题。 | 0.44.0 开始支持 Astro 7。集成放在 MDX 前，检查两种格式都只生成一套代码块。独立的 Astro 高亮交给集成关闭。选择 `themes` 数组，避开已弃用的单数 `theme`。 [发布说明](https://expressive-code.com/releases/) · [集成源码](https://github.com/expressive-code/expressive-code/blob/main/packages/astro-expressive-code/src/index.ts) · [配置](https://expressive-code.com/reference/configuration/) · [行号插件](https://expressive-code.com/plugins/line-numbers/) |
 | Content Collections | 使用构建期加载器、`astro/zod` 和类型安全的查询，静态生成条目详情。 | 采用 `src/content.config.ts`、`glob()` 和 `render(entry)`。旧资料中的 `src/content/config.ts`、`entry.render()` 和依赖旧 `slug` 字段的写法不适用。 [内容集合](https://docs.astro.build/en/guides/content-collections/) |
 | Lucide | 使用 Astro 组件，仅导入实际使用的图标。导航、主题和搜索保持统一图标语义。 | 包名和与 Astro 的 peer 范围在安装阶段按官方 Astro 指南、发布元数据确认。图标按钮提供可访问名称。 [Lucide Astro](https://lucide.dev/guide/astro) |
-| Pagefind | 用锁定版本的 Pagefind extended 构建中文索引，采用官方轻量 UI，入口放在公共导航。页面生成之后、产物上传之前执行索引。 | 中文采用分词，效果用项目的标题、正文和中英混合查询样本验证。索引 bundle 和结果 URL 分别验证部署子路径。 [安装](https://pagefind.app/docs/installation/) · [多语言](https://pagefind.app/docs/multilingual/) · [浏览器路径](https://pagefind.app/docs/search-config/) |
+| Pagefind | 用锁定版本的 Pagefind extended 构建中文索引，使用官方查询 API 和原生搜索表单提供中文状态反馈。入口放在公共导航。页面生成之后、产物上传之前执行索引。 | 中文采用分词，效果用项目的标题、正文和中英混合查询样本验证。索引 bundle 和结果 URL 分别验证部署子路径。 [安装](https://pagefind.app/docs/installation/) · [多语言](https://pagefind.app/docs/multilingual/) · [浏览器路径](https://pagefind.app/docs/search-config/) |
 | RSS、Sitemap、GitHub Pages | 用 @astrojs/rss 和 @astrojs/sitemap 生成标准文件。GitHub Actions 构建并上传静态产物，部署 job 依赖构建成功。 | 以确认后的站点 origin 和 base 生成 canonical、订阅与静态资源路径。生产环境从 GitHub Pages 设置启用 Actions 来源。 [RSS](https://docs.astro.build/en/recipes/rss/) · [Sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/) · [GitHub Pages](https://docs.astro.build/en/guides/deploy/github/) |
 
 减少实现复杂度的方案是直接复用 Astro 布局、内容集合、原生 CSS、原生表单控件和 Expressive Code 的代码复制能力。项目筛选采用浏览器本地逻辑。小规模公开内容由 Pagefind 静态索引覆盖。客户端框架、额外 CSS 组件库、独立 Shiki 集成、浏览器端 KaTeX 渲染和独立搜索服务均无当前依赖理由。
@@ -95,9 +95,9 @@ package-lock.json
 | `/search/`、`/rss.xml`、Sitemap | 搜索为辅助页面。RSS 使用公开 Blog 条目。Sitemap 覆盖规范化的公开内容与栏目路由。 |
 | `404.html` | 自定义错误页，导航可回到站点首页。 |
 
-公共 URL 函数以 `import.meta.env.BASE_URL` 正规化站内链接，通过配置的站点 origin 生成绝对 URL。内部页面统一尾斜杠，XML、字体、图片等文件路径维持文件形式。根部署与项目子路径均纳入验收，实际引导 URL 以 GitHub Pages 环境为准。Markdown 正文的站内链接走同一规则，使用构建产物遍历发现手写的越界根路径。 [Astro 配置参考](https://docs.astro.build/en/reference/configuration-reference/)
+公共 URL 函数以 `import.meta.env.BASE_URL` 正规化站内链接，通过配置的站点 origin 生成绝对 URL。内部页面统一尾斜杠，XML、字体、图片等文件路径维持文件形式。根部署与项目子路径均纳入验收，实际引导 URL 以 GitHub Pages 环境为准。Markdown 和 MDX 正文的站内链接遵循相同的 base 规则。构建在生成搜索索引前检查正文的指向，发现缺失页面、静态文件或 HTML 锚点时报告来源并失败。 [Astro 配置参考](https://docs.astro.build/en/reference/configuration-reference/)
 
-搜索页使用公共 Search 入口和 Pagefind 官方 UI。只在指定的公开详情区块标记 `data-pagefind-body`，将导航、页脚、占位和重复的推荐项排除。构建先生成 HTML，再对 dist 建索引。搜索页通过 base 获取 bundle，结果链接也由 Pagefind 按 base 生成一次。CI 完成检查、构建与索引后再上传产物。 [Pagefind 索引范围](https://pagefind.app/docs/indexing/)
+搜索页通过公共 Search 入口打开。原生表单为 Pagefind 官方查询 API 提供中文的加载、空结果和失败反馈。只索引带 `data-pagefind-body` 的公开详情区域，排除导航、页脚、占位和重复的推荐项。构建先生成 HTML，再对 dist 建索引。搜索页通过 base 获取 bundle，结果链接也由 Pagefind 按 base 生成一次。CI 完成检查、构建与索引后再上传产物。 [Pagefind 索引范围](https://pagefind.app/docs/indexing/)
 
 `messages.ts` 用类型定义 `Locale = 'zh-CN' | 'en'` 及可用文案键，当前仅启用中文词典。公共导航、按钮、枚举标签、表单反馈、可访问名称、空态和第三方控件可配置文案均通过词典传入。BaseLayout 设置 `lang="zh-CN"`，日期格式使用统一地区配置。未来开通英文时增加词典、内容映射、语言切换、英文路由及 SEO 多语言元数据。默认中文 URL 保持不带语言前缀。
 

@@ -1,4 +1,7 @@
+export function prefixSitePath(path: string, base: string): string {
+  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+}
+
 export function sitePath(path: string): string {
-  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  return `${base}/${path.replace(/^\//, '')}`;
+  return prefixSitePath(path, import.meta.env.BASE_URL);
 }

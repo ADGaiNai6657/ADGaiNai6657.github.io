@@ -5,7 +5,7 @@ import { sitePath } from '../lib/urls';
 
 const { title, description, homeLink } = messages.pages.notFound;
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} noindex>
   <div class="mx-auto max-w-[55rem] py-16 sm:py-20">
     <span class="accent-rule mb-6"></span>
     <h1 class="display-title text-[clamp(2rem,4.4vw,3.25rem)]">{title}</h1>

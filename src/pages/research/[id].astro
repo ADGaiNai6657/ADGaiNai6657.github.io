@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import ResearchMetadata from '../../components/research/ResearchMetadata.astro';
+import { messages } from '../../i18n/messages';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getResearchEntries } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const { entries, experimentsByEntry } = await getResearchEntries();
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry, relatedExperiments: experimentsByEntry.get(entry.id) ?? [] },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry, relatedExperiments } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ArticleLayout entry={entry} label={messages.content.researchKinds[entry.data.kind]} headings={headings}>
+  <ResearchMetadata slot="metadata" data={entry.data} relatedExperiments={relatedExperiments} />
+  <Content />
+</ArticleLayout>

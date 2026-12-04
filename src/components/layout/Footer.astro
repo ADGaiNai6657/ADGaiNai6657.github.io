@@ -5,8 +5,11 @@ import { sitePath } from '../../lib/urls';
 <footer class="border-t border-line">
   <div class="site-container flex min-h-18 flex-wrap items-center justify-between gap-x-4 py-4 text-sm text-muted">
     <span class="meta-label">{messages.siteName}</span>
-    <a href={sitePath(sectionPaths.about)} class="inline-flex min-h-11 items-center font-mono text-[0.8125rem] tracking-[0.14em] uppercase hover:text-accent">
-      {messages.navigation.sections.about}
-    </a>
+    <div class="flex flex-wrap items-center gap-x-4">
+      {Astro.site && <a href={sitePath('/rss.xml')} class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent">{messages.navigation.rss}</a>}
+      <a href={sitePath(sectionPaths.about)} class="inline-flex min-h-11 items-center font-mono text-[0.8125rem] tracking-[0.14em] uppercase hover:text-accent">
+        {messages.navigation.sections.about}
+      </a>
+    </div>
   </div>
 </footer>

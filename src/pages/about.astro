@@ -1,9 +1,11 @@
 ---
-import { Mail, UserRound } from '@lucide/astro';
+import { BookOpen, Code, Compass, Layers, Mail, UserRound } from '@lucide/astro';
 import SectionPage from '../components/layout/SectionPage.astro';
 import InfoCard from '../components/ui/InfoCard.astro';
 import { profile } from '../data/profile';
 import { messages } from '../i18n/messages';
+
+const copy = messages.pages.about;
 ---
 <SectionPage section="about">
   <div class="grid gap-4 sm:grid-cols-2 sm:gap-5">
@@ -11,8 +13,16 @@ import { messages } from '../i18n/messages';
       <p>{profile.identity}</p>
       <p>{profile.biography}</p>
     </InfoCard>
+    <InfoCard title={copy.education} icon={BookOpen}><p>{profile.education}</p></InfoCard>
+    <InfoCard title={copy.skills} icon={Code}><p>{profile.skills}</p></InfoCard>
+    <InfoCard title={copy.research} icon={Compass}><p>{profile.research}</p></InfoCard>
+    <InfoCard title={copy.projects} icon={Layers}><p>{profile.projects}</p></InfoCard>
     <InfoCard title={messages.home.contact} icon={Mail}>
       <p>{profile.contact}</p>
+      <dl class="mt-3 grid gap-2">
+        <div><dt class="font-medium">{profile.githubProfile}</dt><dd>{profile.githubStatus}</dd></div>
+        <div><dt class="font-medium">{copy.email}</dt><dd>{profile.email}</dd></div>
+      </dl>
     </InfoCard>
   </div>
 </SectionPage>

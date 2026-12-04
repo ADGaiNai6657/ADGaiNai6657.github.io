@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { messages } from '../../i18n/messages';
+import { entryPath } from '../../lib/content';
+
+interface Props {
+  previous?: CollectionEntry<'blog'>;
+  next?: CollectionEntry<'blog'>;
+}
+
+const { previous, next } = Astro.props;
+const navigation = [
+  { entry: previous, label: messages.content.previous, rel: 'prev' },
+  { entry: next, label: messages.content.next, rel: 'next' },
+];
+---
+{(previous || next) && (
+  <nav aria-label={messages.content.articleNavigation} class="mt-12 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
+    {navigation.map(({ entry, label, rel }) => entry && (
+      <a href={entryPath(entry)} rel={rel} class="block min-w-0 border border-line bg-surface p-4 hover:border-accent">
+        <span class="block text-sm text-muted">{label}</span>
+        <span class="mt-1 block break-words text-accent underline underline-offset-4">{entry.data.title}</span>
+      </a>
+    ))}
+  </nav>
+)}

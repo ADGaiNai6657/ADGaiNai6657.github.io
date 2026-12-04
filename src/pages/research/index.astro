@@ -1,4 +1,36 @@
 ---
 import SectionPage from '../../components/layout/SectionPage.astro';
+import EntryCard from '../../components/content/EntryCard.astro';
+import { researchKinds } from '../../data/content-options';
+import { messages } from '../../i18n/messages';
+import { getResearchEntries } from '../../lib/content';
+
+const { entries } = await getResearchEntries();
+const { researchKinds: kinds, researchGroups, emptyGroup } = messages.content;
 ---
-<SectionPage section="research" />
+<SectionPage section="research" empty={entries.length === 0}>
+  {entries.length > 0 && (
+    <>
+      <nav aria-label={researchGroups} class="mb-8 flex flex-wrap gap-x-5 text-sm font-medium text-accent">
+        {researchKinds.map((kind) => (
+          <a href={`#${kind}`} class="inline-flex min-h-11 items-center underline underline-offset-4">{kinds[kind]}</a>
+        ))}
+      </nav>
+      <div class="grid gap-10">
+        {researchKinds.map((kind) => {
+          const group = entries.filter(({ data }) => data.kind === kind);
+          return (
+            <section id={kind} class="scroll-mt-6">
+              <h2 class="mb-4 border-b border-line pb-3 text-2xl font-medium">{kinds[kind]}</h2>
+              {group.length > 0 ? (
+                <ul class="grid gap-4">
+                  {group.map((entry) => <li><EntryCard entry={entry} heading="h3" /></li>)}
+                </ul>
+              ) : <p class="text-muted">{emptyGroup}</p>}
+            </section>
+          );
+        })}
+      </div>
+    </>
+  )}
+</SectionPage>

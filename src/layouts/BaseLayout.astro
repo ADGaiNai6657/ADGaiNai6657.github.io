@@ -1,26 +1,25 @@
 ---
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import SiteHead from '../components/layout/SiteHead.astro';
+import type { ComponentProps } from 'astro/types';
 import { defaultLocale, messages, type Section } from '../i18n/messages';
 import { sitePath } from '../lib/urls';
 import '../styles/global.css';
 
-interface Props {
-  title: string;
-  description: string;
+interface Props extends ComponentProps<typeof SiteHead> {
   currentSection?: Section;
 }
 
-const { title, description, currentSection } = Astro.props;
+const { currentSection, ...head } = Astro.props;
 ---
 <!doctype html>
 <html lang={defaultLocale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
-    <title>{title} | {messages.siteName}</title>
+    <SiteHead {...head} />
     <script is:inline>
       (() => {
         const key = 'site-theme';

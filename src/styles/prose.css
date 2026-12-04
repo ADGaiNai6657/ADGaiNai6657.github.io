@@ -1,0 +1,78 @@
+.article-prose {
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+.article-prose > * + * {
+  margin-block-start: 1.15em;
+}
+
+.article-prose :is(h2, h3, h4) {
+  margin-block-start: 1.75em;
+  font-weight: 600;
+  line-height: 1.35;
+  scroll-margin-block-start: 1.5rem;
+}
+
+.article-prose h2 { font-size: 1.5rem; }
+.article-prose h3 { font-size: 1.25rem; }
+.article-prose h4 { font-size: 1.125rem; }
+
+.article-prose :is(h2, h3, h4):target { color: var(--accent); }
+
+.article-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.article-prose ul { list-style: disc; }
+.article-prose ol { list-style: decimal; }
+.article-prose :is(ul, ol) { padding-inline-start: 1.5em; }
+.article-prose blockquote {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 1rem;
+  color: var(--muted);
+}
+
+.article-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.article-prose pre:not(.expressive-code pre),
+.article-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.article-prose pre:not(.expressive-code pre) { padding: 1rem; }
+.article-prose :is(th, td) {
+  border: 1px solid var(--line);
+  padding: 0.4em 0.6em;
+}
+
+.article-prose .katex-display {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.2em;
+}
+
+.article-prose .katex-display > .katex {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+.article-prose .katex:not(.katex-display .katex) {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: -0.18em;
+}
+
+.article-prose :is(.katex, .expressive-code) {
+  overflow-wrap: normal;
+}
