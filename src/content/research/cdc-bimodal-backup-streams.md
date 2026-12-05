@@ -27,3 +27,5 @@ repositoryUrl: "https://github.com/ADGaiNai6657/Bimodal_Content_Defined_Chunking
 | 16 | 7.8155 → 7.9369 | 3,308,031 → 6,753,845 | 144,304 → 375,095 |
 
 聚合规模为 16 时，唯一存储字节少了 525,095 B，查询次数增加 104.2%。因此读 DER 时，也要看操作次数和最终块数。表中的比较只改变存在性查询开关，适用范围是这一组合成输入和报告记录的参数。 [原始结果与复跑步骤](https://github.com/ADGaiNai6657/Bimodal_Content_Defined_Chunking_for_Backup_Streams/blob/91c92f4a79e1fd8ac8f945eb6ba0ca84f77f315f/docs/QueryNonEmittedSmalls-Experiment.md)
+
+[原论文阅读笔记](../cdc-paper-bimodal/)

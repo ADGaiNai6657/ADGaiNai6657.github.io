@@ -31,3 +31,5 @@ TTTD 从 460 B 开始搜索，命中主除数条件就立即切分，命中备�
 ## 从哪里复核
 
 从三个算法程序的断点判定开始，再看 `SUMMARY.txt` 的块数和平均块长。汇总去掉了 0 B 尾块，保留真实的非零尾块。比较论文时还要核对哈希与文件筛选条件。Rabin 分支另有 BSW 和 TTTD 实现，表里的数据来自上述窗口哈希版本。 [源码与运行方式](https://github.com/ADGaiNai6657/TTTD-S_Experiments/tree/774161dcfb27d7a9f61ddfc03c90d1948c84eeff) · [Rabin 分支快照](https://github.com/ADGaiNai6657/TTTD-S_Experiments/tree/b38c2c93f6aabcfeb36c8a8a24794679b61f4e1a)
+
+[原论文阅读笔记](../cdc-paper-tttd-s/)

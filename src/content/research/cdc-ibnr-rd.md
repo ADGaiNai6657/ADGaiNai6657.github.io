@@ -29,3 +29,5 @@ repositoryUrl: "https://github.com/ADGaiNai6657/IBNR-RD"
 | Odess | 9.82879 | 5.14925 | 370.11 |
 
 这轮 IBNR 的载荷小于 Finesse，速度也更低。Odess 在这个配置下的两个比值都略高于 IBNR。报告还核对了其他块长和节点数，完整 TAR 替代矩阵共 31 个配置、每个配置五轮，155 次均通过恢复与独立复算。缺少原论文其余数据快照的 109 个配置单独在报告中登记。结合指标定义和复核范围阅读，能避免把单次排序或模拟写入直接当作原论文或线上集群的结果。 [替代工作负载报告](https://github.com/ADGaiNai6657/IBNR-RD/blob/6a3feac82db537efd873189f0eae9ff9b105682f/docs/paper-experiment-results.md)
+
+[原论文阅读笔记](../cdc-paper-ibnr-rd/)

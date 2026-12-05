@@ -26,3 +26,5 @@ repositoryUrl: "https://github.com/ADGaiNai6657/Finesse"
 | 合成备份 | 297 | 140 | 1.1353 → 1.0813 |
 
 DCR 用精确去重后的唯一原始字节除以最终 Raw 和 Delta 载荷，元数据另计。在展开源码组，Finesse-Gear 命中候选的剩余比例是 1.63%，低于 NTransform-Gear 的 3.65%，但接受 Delta 的块少了 6,630 个，最后留下的总载荷更大。读取结果时应同时看匹配数量、匹配块的节省比例和全量 DCR。以上数据来自 Gear、内存基块和单层 Delta 的工程变体。 [压缩质量、原始数据与论文对照](https://github.com/ADGaiNai6657/Finesse/blob/6275e2a761f610d374c99c1392fc172de1fe8504/result/instrumentation-20261124/report.md)
+
+[原论文阅读笔记](../cdc-paper-finesse/)

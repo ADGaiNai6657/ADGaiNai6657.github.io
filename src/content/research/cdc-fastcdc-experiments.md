@@ -20,3 +20,5 @@ Gear 每次将当前状态左移一位，再加上当前字节对应的查表值
 同一个实验驱动可以运行 FastCDC、Gear、Rabin 和固定大小分块。切点产生后，ChunkStore 用 SHA-1 找候选，再核对长度与字节内容。比较吞吐时，纯分块计时反映切点搜索，分块加去重计时还覆盖候选查找和存储逻辑。报告的去重率是输入中被精确去重消除的字节比例。 [实验驱动](https://github.com/ADGaiNai6657/FastCDC/blob/be5816e8e2e8548738db3e7dd54aa323056df402/src/main.cpp) · [实验报告](https://github.com/ADGaiNai6657/FastCDC/blob/be5816e8e2e8548738db3e7dd54aa323056df402/paper/REPRODUCTION.md)
 
 本地未压缩 Emacs TAR 的 FastCDC 去重率在 4、8、16 KiB 期望块长下分别为 33.40%、27.21%、20.77%。这些值描述同一替代工作负载下的参数变化。报告使用本地数据和 Gear 表，部分论文基线及硬件计数未覆盖。复核时还要区分一致性审查记录的修正前状态和复现报告列出的修正后结果。 [配置和结果表](https://github.com/ADGaiNai6657/FastCDC/blob/be5816e8e2e8548738db3e7dd54aa323056df402/paper/REPRODUCTION.md) · [一致性审查](https://github.com/ADGaiNai6657/FastCDC/blob/be5816e8e2e8548738db3e7dd54aa323056df402/docs/PAPER_CONFORMANCE.md)
+
+[原论文阅读笔记](../cdc-paper-fastcdc/)
