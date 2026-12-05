@@ -4,7 +4,7 @@ export const profile = {
   biography: '正在学习CS技术.',
   education: '南华大学 2025 - 至今',
   skills: '',  //技术栈
-  projects: '', //项目经历
+  projects: 'A07 前端搭建', //项目经历
   email: '20254500113@stu.usc.edu.cn',
   research: 'Content-Defined Chunking - 基于内容的可变长度分块',
   githubProfile: 'https://github.com/ADGaiNai6657',
