@@ -1,5 +1,6 @@
 ---
 import { Menu } from '@lucide/astro';
+import AsciiBackground from '../ui/AsciiBackground.astro';
 import { profile } from '../../data/profile';
 import { messages, type Section } from '../../i18n/messages';
 import { sitePath } from '../../lib/urls';
@@ -14,6 +15,7 @@ interface Props {
 const { currentSection } = Astro.props;
 ---
 <header class="brand-panel relative z-10">
+  <AsciiBackground subtle />
   <div class="site-container header-inner flex min-h-16 items-center justify-between gap-2">
     <a href={sitePath('/')} class="inline-flex min-h-11 min-w-0 items-center font-mono text-[0.8125rem] font-semibold text-ink hover:text-accent sm:text-sm">
       {profile.identity}

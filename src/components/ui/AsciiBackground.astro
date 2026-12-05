@@ -1,0 +1,106 @@
+---
+interface Props {
+  subtle?: boolean;
+}
+
+const { subtle = false } = Astro.props;
+---
+<canvas class:list={['ascii-background', subtle && 'ascii-background-subtle']} data-ascii-background aria-hidden="true"></canvas>
+
+<style>
+  .ascii-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .ascii-background-subtle { opacity: 0.46; }
+</style>
+
+<script>
+  const glyphs = ' ...::--++**◦•▢';
+  const cellSize = 16;
+  const frameInterval = 1000 / 24;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function attachBackground(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D) {
+    let width = 0;
+    let height = 0;
+    let phase = 0;
+    let lastFrame = 0;
+    let frameId: number | undefined;
+    let visible = false;
+
+    // Overlapping waves reproduce the changing character density of the slide cover.
+    function draw() {
+      context.clearRect(0, 0, width, height);
+      const columns = Math.ceil(width / cellSize);
+      const rows = Math.ceil(height / cellSize);
+
+      for (let row = 0; row < rows; row++) {
+        const vertical = Math.sin(row * 0.24 - phase * 0.7);
+        for (let column = 0; column < columns; column++) {
+          const distance = Math.hypot(column - columns / 2, row - rows / 2);
+          const density = (4 + vertical + Math.sin(column * 0.18 + phase)
+            + Math.sin((column + row) * 0.12 + phase * 0.45)
+            + Math.sin(distance * 0.16 - phase * 0.55)) / 8;
+          const glyph = glyphs[Math.min(glyphs.length - 1, Math.floor(density * glyphs.length))];
+          if (glyph === ' ' || density < 0.24) continue;
+          context.globalAlpha = 0.06 + (density - 0.24) * 0.21;
+          context.fillText(glyph, column * cellSize + 2, row * cellSize + 1);
+        }
+      }
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      const scale = Math.min(devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.font = '12px ui-monospace, monospace';
+      context.textBaseline = 'top';
+      context.fillStyle = '#ffffff';
+      draw();
+    }
+
+    function tick(now: number) {
+      if (now - lastFrame >= frameInterval) {
+        phase += (now - lastFrame) * 0.00055;
+        lastFrame = now;
+        draw();
+      }
+      frameId = requestAnimationFrame(tick);
+    }
+
+    function updatePlayback() {
+      if (visible && !document.hidden && !reducedMotion.matches) {
+        if (frameId === undefined) {
+          lastFrame = performance.now();
+          frameId = requestAnimationFrame(tick);
+        }
+      } else if (frameId !== undefined) {
+        cancelAnimationFrame(frameId);
+        frameId = undefined;
+      }
+    }
+
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', updatePlayback);
+    reducedMotion.addEventListener('change', updatePlayback);
+  }
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-ascii-background]')) {
+    const context = canvas.getContext('2d');
+    if (context) attachBackground(canvas, context);
+  }
+</script>

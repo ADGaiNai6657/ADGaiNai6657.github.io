@@ -1,11 +1,13 @@
 ---
+import AsciiBackground from '../ui/AsciiBackground.astro';
 import { profile } from '../../data/profile';
 import { messages, sectionPaths } from '../../i18n/messages';
 import { sitePath } from '../../lib/urls';
 
 const { title, aboutLink, researchFocus } = messages.home;
 ---
-<section class="brand-panel grid-layout mt-5 p-6 sm:mt-8 sm:p-10 lg:p-14">
+<section class="brand-panel relative isolate grid-layout mt-5 p-6 sm:mt-8 sm:p-10 lg:p-14">
+  <AsciiBackground />
   <div class="min-w-0 motion-enter md:col-span-8">
     <h1 class="display-title home-title">{title.main + title.accent}</h1>
     <p class="mt-5 max-w-2xl text-lg text-muted sm:text-xl">{profile.biography}</p>
