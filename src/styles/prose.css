@@ -1,3 +1,18 @@
+.display-title.article-title {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+}
+
+.article-metadata {
+  display: grid;
+  gap: 1rem 1.5rem;
+  margin-block-end: 2rem;
+  border-block: 1px solid var(--line);
+  padding-block: 1rem;
+  overflow-wrap: anywhere;
+}
+
 .article-prose {
   overflow-wrap: anywhere;
   line-height: 1.8;
@@ -49,8 +64,14 @@
 
 .article-prose pre:not(.expressive-code pre) { padding: 1rem; }
 .article-prose :is(th, td) {
-  border: 1px solid var(--line);
-  padding: 0.4em 0.6em;
+  border-bottom: 1px solid var(--line);
+  padding: 0.5em 0.7em;
+  text-align: start;
+}
+
+.article-prose th {
+  border-top: 1px solid var(--control);
+  font-weight: 600;
 }
 
 .article-prose .katex-display {

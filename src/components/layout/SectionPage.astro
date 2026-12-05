@@ -1,29 +1,22 @@
 ---
 import { messages, type Section } from '../../i18n/messages';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from './PageHeading.astro';
 
 interface Props {
   section: Exclude<Section, 'home'>;
-  wide?: boolean;
   empty?: boolean;
 }
 
-const { section, wide = false, empty = false } = Astro.props;
+const { section, empty = false } = Astro.props;
 const page = messages.pages[section];
 ---
 <BaseLayout title={page.title} description={page.description} currentSection={section}>
-  <div class:list={['mx-auto py-10 sm:py-14 lg:py-20', !wide && 'max-w-[55rem]']}>
-    <header class="mb-10 border-b border-line pb-8 sm:mb-12 sm:pb-10">
-      <span class="accent-rule mb-6"></span>
-      <h1 class="display-title text-[clamp(2rem,4.4vw,3.25rem)] text-ink">{page.title}</h1>
-      <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
-        <p class="max-w-2xl text-base text-muted sm:text-lg">{page.description}</p>
-        <slot name="subtitle-actions" />
-      </div>
-    </header>
-    {empty && 'empty' in page && (
-      <p class="border border-dashed border-line bg-surface px-5 py-10 text-muted sm:px-8">{page.empty}</p>
-    )}
+  <div class="page-shell">
+    <PageHeading title={page.title} description={page.description}>
+      <slot name="subtitle-actions" />
+    </PageHeading>
+    {empty && 'empty' in page && <p class="text-muted">{page.empty}</p>}
     <slot />
   </div>
 </BaseLayout>

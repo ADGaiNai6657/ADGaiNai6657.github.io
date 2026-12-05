@@ -20,10 +20,10 @@ const filters = [
   },
 ];
 ---
-<SectionPage section="project" wide empty={entries.length === 0}>
+<SectionPage section="project" empty={entries.length === 0}>
   {entries.length > 0 && (
     <FilteredList filters={filters}>
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="border-t border-line">
         {entries.map((entry) => (
           <li data-filter-values={JSON.stringify({ status: [entry.data.status], type: [entry.data.type] })}>
             <EntryCard entry={entry} label={`${statuses[entry.data.status]} · ${entry.data.type}`} />

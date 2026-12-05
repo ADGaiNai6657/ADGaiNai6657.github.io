@@ -18,15 +18,15 @@ const { status, type, stack, repositoryUrl, demoUrl } = entry.data;
 const labels = messages.content;
 ---
 <ArticleLayout entry={entry} label={labels.projectStatuses[status]} headings={headings}>
-  <div slot="metadata" class="mb-8 grid gap-4 border border-line bg-surface p-5 sm:p-6">
+  <div slot="metadata" class="article-metadata">
     <dl class="grid gap-4 sm:grid-cols-2">
       <div>
-        <dt class="text-sm text-muted">{labels.type}</dt>
+        <dt class="meta-label">{labels.type}</dt>
         <dd class="[overflow-wrap:anywhere]">{type}</dd>
       </div>
       {stack.length > 0 && (
         <div>
-          <dt class="mb-1 text-sm text-muted">{labels.stack}</dt>
+          <dt class="meta-label mb-1">{labels.stack}</dt>
           <dd><TagList label={labels.stack} tags={stack} /></dd>
         </div>
       )}

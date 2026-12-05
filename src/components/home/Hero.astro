@@ -3,32 +3,36 @@ import { profile } from '../../data/profile';
 import { messages, sectionPaths } from '../../i18n/messages';
 import { sitePath } from '../../lib/urls';
 
-const { title, description, aboutLink } = messages.home;
+const { title, aboutLink, researchFocus } = messages.home;
 ---
-<section class="flex min-w-0 flex-col justify-between gap-6 border border-line bg-surface p-6 sm:col-span-2 sm:flex-row sm:items-end sm:p-10 lg:col-span-8 lg:min-h-72">
-  <div class="min-w-0">
-    <p class="meta-label">{profile.identity}</p>
-    <h1 class="hero-title display-title mt-4 text-ink">
-      {title.main}<span class="text-accent">{title.accent}</span>
-    </h1>
-    <p class="mt-5 max-w-xl text-base text-muted sm:text-lg">{description}</p>
-    <a class="mt-5 inline-flex min-h-11 items-center gap-2 border-b-2 border-accent pb-1 font-mono text-[0.8125rem] font-medium tracking-[0.12em] text-ink uppercase hover:text-accent" href={sitePath(sectionPaths.about)}>
-      {aboutLink}
-      <span aria-hidden="true">→</span>
+<section class="grid-layout border-b border-control pt-9 pb-8 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-14">
+  <div class="md:col-span-8">
+    <h1 class="display-title home-title">{title.main + title.accent}</h1>
+    <p class="mt-5 max-w-2xl text-lg text-muted sm:text-xl">{profile.biography}</p>
+    <a class="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-accent underline underline-offset-4" href={sitePath(sectionPaths.about)}>
+      {aboutLink}<span aria-hidden="true">↗</span>
     </a>
   </div>
-  <img
-    src={sitePath('/avatar.jpg')}
-    alt="个人头像"
-    width="400"
-    height="400"
-    class="size-10 shrink-0 border border-line object-cover sm:size-16 lg:size-20"
-  />
+  <aside class="min-w-0 border-t border-line pt-5 md:col-span-4 md:self-end md:border-t-0 md:border-l md:pt-0 md:pl-6">
+    <div class="flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        <h2 class="meta-label">{researchFocus}</h2>
+        <p class="mt-2 [overflow-wrap:anywhere]">{profile.research}</p>
+      </div>
+      <img
+        src={sitePath(profile.avatar || '/avatar.jpg')}
+        alt={profile.identity}
+        width="400"
+        height="400"
+        class="size-14 shrink-0 border border-line object-cover sm:size-18"
+      />
+    </div>
+    <ul aria-label={messages.home.contact} class="mt-2 flex flex-wrap items-center gap-x-5 text-sm">
+      {profile.githubProfile && <li><a class="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href={profile.githubProfile}>{messages.home.github}</a></li>}
+      {profile.githubRepositories && <li><a class="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href={profile.githubRepositories}>{messages.home.projectLink}</a></li>}
+      {profile.email && <li><a class="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href={`mailto:${profile.email}`}>{messages.pages.about.email}</a></li>}
+    </ul>
+    {profile.githubStatus && <p class="text-sm text-muted">{profile.githubStatus}</p>}
+    {profile.contact && <p class="text-sm text-muted">{profile.contact}</p>}
+  </aside>
 </section>
-
-<style>
-  .hero-title {
-    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
-    line-height: 1.04;
-  }
-</style>

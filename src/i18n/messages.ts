@@ -107,7 +107,7 @@ export const messages = {
   },
   home: {
     title: { main: '技术笔记', accent: '与研究' },
-    description: '记录技术学习、科研探索与项目实践。',
+    description: '技术笔记、内容定义分块研究与项目记录。',
     aboutLink: '个人简介',
     researchFocus: '研究方向',
     featuredProjects: '精选项目',

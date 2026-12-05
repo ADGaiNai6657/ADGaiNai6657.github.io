@@ -22,10 +22,10 @@ const metrics = experiment?.metrics ?? [];
 const doiUrl = paper?.doi && `https://doi.org/${paper.doi.split('/').map(encodeURIComponent).join('/')}`;
 ---
 {(fields.length > 0 || paper?.doi || paper?.sourceUrl || repositoryUrl || metrics.length > 0 || relatedExperiments.length > 0) && (
-  <dl class="mb-8 grid gap-4 border border-line bg-surface p-5 break-words sm:grid-cols-2 sm:p-6">
+  <dl class="article-metadata sm:grid-cols-2">
     {fields.map(({ name, value }) => (
       <div>
-        <dt class="text-sm text-muted">{name}</dt>
+        <dt class="meta-label">{name}</dt>
         <dd>{value}</dd>
       </div>
     ))}

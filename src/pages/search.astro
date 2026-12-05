@@ -1,6 +1,7 @@
 ---
 import { messages } from '../i18n/messages';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/layout/PageHeading.astro';
 import { getPublicEntries, getResearchEntries } from '../lib/content';
 import { sitePath } from '../lib/urls';
 
@@ -13,14 +14,10 @@ const [blog, projects, research] = await Promise.all([
 const hasEntries = blog.length + projects.length + research.entries.length > 0;
 ---
 <BaseLayout title={copy.title} description={copy.description} noindex>
-  <div class="mx-auto max-w-[55rem] py-10 sm:py-14 lg:py-20">
-    <header class="mb-8 border-b border-line pb-8">
-      <span class="accent-rule mb-6"></span>
-      <h1 class="display-title text-[clamp(2rem,4.4vw,3.25rem)]">{copy.title}</h1>
-      <p class="mt-4 text-muted">{copy.description}</p>
-    </header>
+  <div class="page-shell">
+    <PageHeading title={copy.title} description={copy.description} />
     {hasEntries ? (
-      <section data-site-search data-bundle={sitePath('/pagefind/pagefind.js')} data-base={sitePath('/')} data-copy={JSON.stringify(copy)}>
+      <section class="max-w-[52rem]" data-site-search data-bundle={sitePath('/pagefind/pagefind.js')} data-base={sitePath('/')} data-copy={JSON.stringify(copy)}>
         <form hidden class="search-form gap-3 sm:items-end">
           <label class="grid min-w-0 flex-1 gap-1 text-sm font-medium text-muted">
             {copy.label}
@@ -34,7 +31,7 @@ const hasEntries = blog.length + projects.length + research.entries.length > 0;
         <noscript><p class="text-muted">{copy.javascriptRequired}</p></noscript>
       </section>
     ) : (
-      <p class="border border-dashed border-line px-5 py-8 text-muted">{copy.noContent}</p>
+      <p class="text-muted">{copy.noContent}</p>
     )}
   </div>
 </BaseLayout>
@@ -104,7 +101,7 @@ const hasEntries = blog.length + projects.length + research.entries.length > 0;
           const item = document.createElement('li');
           const link = document.createElement('a');
           const excerpt = document.createElement('p');
-          item.className = 'py-4';
+          item.className = 'py-4 sm:py-5';
           link.className = 'inline-flex min-h-11 items-center break-words text-lg font-medium text-accent underline underline-offset-4';
           link.href = url.href;
           link.textContent = match.meta.title || url.pathname;

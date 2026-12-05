@@ -24,21 +24,20 @@ const { title, description, publishedAt, updatedAt, cover, tags } = entry.data;
 const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 ---
 <BaseLayout title={title} description={description} currentSection={section} cover={cover} article={{ publishedAt, updatedAt }}>
-  <article data-pagefind-body class="mx-auto max-w-[64rem] py-9 sm:py-14">
+  <article data-pagefind-body class="page-shell">
     <a data-pagefind-ignore href={sitePath(sectionPaths[section])} class="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">{messages.content.back[section]}</a>
-    <header class="mb-8 max-w-[45rem] border-b border-line pb-6 sm:mb-10">
-      <span class="accent-rule mt-2 mb-5"></span>
-      <p class="mb-3 text-sm font-medium text-accent">{label}</p>
-      <h1 data-pagefind-meta="title" class="display-title break-words text-[clamp(2rem,5vw,3.5rem)]">{title}</h1>
-      <p class="mt-4 break-words text-lg text-muted">{description}</p>
+    <header class="section-header max-w-[52rem] pt-3">
+      <p class="meta-label mb-3">{label}</p>
+      <h1 data-pagefind-meta="title" class="display-title article-title">{title}</h1>
+      <p class="mt-4 max-w-[var(--reading-width)] text-lg text-muted [overflow-wrap:anywhere]">{description}</p>
       <div class="mt-5 space-y-3">
         <ContentDates publishedAt={publishedAt} updatedAt={updatedAt} minutes={minutes} />
         <TagList tags={tags} />
       </div>
     </header>
-    <div class:list={[contents.length > 0 && 'lg:grid lg:grid-cols-[minmax(0,45rem)_minmax(0,13.5rem)] lg:gap-8']}>
+    <div class:list={[contents.length > 0 && 'lg:grid lg:grid-cols-[minmax(0,var(--reading-width))_minmax(0,16rem)] lg:gap-[var(--grid-gap)]']}>
       {contents.length > 0 && <TableOfContents headings={contents} />}
-      <div class="min-w-0 max-w-[45rem] lg:col-start-1 lg:row-start-1">
+      <div class="min-w-0 max-w-[var(--reading-width)] lg:col-start-1 lg:row-start-1">
         {cover && (
           <Image
             src={cover.image}
@@ -49,7 +48,7 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
           />
         )}
         {!cover && section === 'project' && (
-          <p data-pagefind-ignore class="mb-8 border border-dashed border-line bg-surface px-5 py-6 text-sm text-muted">{messages.content.noProjectCover}</p>
+          <p data-pagefind-ignore class="mb-8 border-b border-line pb-3 text-sm text-muted">{messages.content.noProjectCover}</p>
         )}
         <slot name="metadata" />
         <div class="article-prose" data-content-links>

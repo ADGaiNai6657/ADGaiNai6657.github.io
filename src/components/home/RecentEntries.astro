@@ -1,18 +1,33 @@
 ---
 import type { CollectionEntry, CollectionKey } from 'astro:content';
-import { entryPath } from '../../lib/content';
+import { entryPath, formatContentDate } from '../../lib/content';
 
 interface Props {
+  title: string;
   entries: CollectionEntry<CollectionKey>[];
   empty: string;
+  href: string;
+  linkLabel: string;
+  showDates?: boolean;
 }
 
-const { entries, empty } = Astro.props;
+const { title, entries, empty, href, linkLabel, showDates = false } = Astro.props;
 ---
-{entries.length > 0
-  ? <ul class="divide-y divide-line">
-      {entries.slice(0, 3).map((entry) => (
-        <li><a href={entryPath(entry)} class="inline-flex min-h-10 items-center break-words text-ink underline decoration-line underline-offset-4 hover:text-accent">{entry.data.title}</a></li>
-      ))}
-    </ul>
-  : <p>{empty}</p>}
+<div class="flex flex-wrap items-center justify-between gap-x-4 border-b border-line pb-2">
+  <h2 class="text-2xl font-medium">{title}</h2>
+  <a class="inline-flex min-h-11 items-center gap-1.5 text-sm text-accent underline underline-offset-4" href={href}>
+    {linkLabel}<span aria-hidden="true">↗</span>
+  </a>
+</div>
+{entries.length > 0 ? (
+  <ul class="divide-y divide-line">
+    {entries.slice(0, 3).map((entry) => (
+      <li class:list={['grid items-baseline gap-x-5 py-3', showDates && 'sm:grid-cols-[7.25rem_minmax(0,1fr)]']}>
+        {showDates && <time class="meta-label" datetime={entry.data.publishedAt}>{formatContentDate(entry.data.publishedAt)}</time>}
+        <a href={entryPath(entry)} class="min-w-0 py-1 font-medium [overflow-wrap:anywhere] hover:text-accent hover:underline underline-offset-4">
+          {entry.data.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+) : <p class="pt-4 text-sm text-muted">{empty}</p>}

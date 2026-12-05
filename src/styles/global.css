@@ -1,70 +1,26 @@
 @import 'tailwindcss';
 
-/*
- * Design language: Swiss International Style (strict, web-adapted).
- * One accent only (International Klein Blue), neutral warm greys,
- * hairline rules, sans-serif type with an extreme size/weight contrast.
- * Hard rules: zero border-radius, no box-shadow, no gradients.
- */
-
 :root {
-  /* Swiss raw palette · light */
-  --swiss-paper: #fafaf8;
-  --swiss-ink: #0a0a0a;
-  --swiss-grey-1: #f0f0ee;
-  --swiss-grey-2: #d4d4d2;
-  --swiss-grey-3: #626262;
-  --swiss-accent: #002fa7;
-  --swiss-accent-on: #ffffff;
-  --swiss-accent-bright: #5b7bff;
-
-  /* Swiss raw palette · dark */
-  --swiss-paper-dark: #0a0a0a;
-  --swiss-surface-dark: #141414;
-  --swiss-ink-dark: #fafaf8;
-  --swiss-grey-dark: #a3a3a3;
-  --swiss-line-dark: #2a2a2a;
-  --swiss-wash-dark: #1b1b1b;
-
   color-scheme: light;
-  --page: var(--swiss-paper);
-  --surface: #ffffff;
-  --ink: var(--swiss-ink);
-  --muted: var(--swiss-grey-3);
-  --line: var(--swiss-grey-2);
-  --control: #858585;
-  --accent: var(--swiss-accent);
-  --accent-wash: var(--swiss-grey-1);
-  --accent-on: var(--swiss-accent-on);
+  --page: light-dark(#fafafa, #111111);
+  --surface: light-dark(#ffffff, #181818);
+  --ink: light-dark(#111111, #f5f5f5);
+  --muted: light-dark(#555555, #aaaaaa);
+  --line: light-dark(#d4d4d4, #383838);
+  --control: light-dark(#707070, #888888);
+  --accent: light-dark(#1d4ed8, #8caaff);
+  --accent-on: light-dark(#ffffff, #111111);
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --grid-gap: clamp(1.25rem, 3.5vw, 3rem);
+  --page-space: clamp(2.5rem, 6vw, 5.5rem);
+  --reading-width: 43rem;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --page: var(--swiss-paper-dark);
-    --surface: var(--swiss-surface-dark);
-    --ink: var(--swiss-ink-dark);
-    --muted: var(--swiss-grey-dark);
-    --line: var(--swiss-line-dark);
-    --control: #727272;
-    --accent: var(--swiss-accent-bright);
-    --accent-wash: var(--swiss-wash-dark);
-    --accent-on: #0a0a0a;
-  }
+  :root:not([data-theme]) { color-scheme: dark; }
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --page: var(--swiss-paper-dark);
-  --surface: var(--swiss-surface-dark);
-  --ink: var(--swiss-ink-dark);
-  --muted: var(--swiss-grey-dark);
-  --line: var(--swiss-line-dark);
-  --control: #727272;
-  --accent: var(--swiss-accent-bright);
-  --accent-wash: var(--swiss-wash-dark);
-  --accent-on: #0a0a0a;
-}
+:root[data-theme='dark'] { color-scheme: dark; }
 
 @theme inline {
   --color-page: var(--page);
@@ -74,44 +30,24 @@
   --color-line: var(--line);
   --color-control: var(--control);
   --color-accent: var(--accent);
-  --color-accent-wash: var(--accent-wash);
   --color-accent-on: var(--accent-on);
   --font-sans:
-    'Inter', 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB',
-    'Source Han Sans SC', 'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui,
-    -apple-system, sans-serif;
-  --font-mono:
-    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-
-  /* Strict Swiss: right angles only. Zero-out Tailwind radius tokens so
-     any remaining rounded-* utility still renders square. */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+    'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB',
+    'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --radius-*: initial;
 }
 
 body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  line-height: 1.65;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+h1, h2, h3, h4 {
+  letter-spacing: -0.025em;
+  line-height: 1.18;
 }
 
 ::selection {
@@ -124,39 +60,53 @@ h4 {
   outline-offset: 3px;
 }
 
-/* Swiss mono meta label: kicker / eyebrow text. */
-.meta-label {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+a, button, input, select, summary {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
-/* Short accent rule used to anchor a title block. */
-.accent-rule {
-  display: block;
-  width: 3rem;
-  height: 2px;
-  background: var(--accent);
-}
-
-.display-title {
-  font-weight: 300;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+@media (prefers-reduced-motion: reduce) {
+  a, button, input, select, summary { transition: none; }
 }
 
 .site-container {
-  width: min(100% - 2rem, 72.5rem);
+  width: min(100% - 2 * var(--gutter), 76rem);
   margin-inline: auto;
 }
 
-@media (min-width: 40rem) {
-  .site-container { width: min(100% - 3rem, 72.5rem); }
+.page-shell {
+  padding-block: var(--page-space);
 }
 
-@media (min-width: 64rem) {
-  .site-container { width: min(100% - 4rem, 72.5rem); }
+.section-header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.display-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.home-title { font-size: clamp(2.65rem, 6vw, 5.25rem); }
+
+.meta-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.grid-layout {
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+  .grid-layout { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 }

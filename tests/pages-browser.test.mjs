@@ -3,6 +3,7 @@ import { appendFileSync, cpSync, readdirSync, statSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { chromium } from 'playwright-core';
+import { profile } from '../src/data/profile.ts';
 import { resolvePagesConfig } from '../src/lib/pages-config.mjs';
 import { build, createFixtureWorkspace, read, root } from './helpers/fixture-site.mjs';
 import { serveDist } from './helpers/serve-dist.mjs';
@@ -291,7 +292,13 @@ test('Pages fixtures pass indexing, metadata, accessibility and navigation check
       await page.goto(site);
       const links = await verifyLinks(page, site, paths);
       assert.deepEqual(links.broken, []);
-      assert.ok(links.external.every((url) => url.startsWith('https://example.invalid/') || url.startsWith('https://doi.org/10.0000/')));
+      const profileLinks = [profile.githubProfile, profile.githubRepositories, profile.email && `mailto:${profile.email}`]
+        .filter(Boolean)
+        .map((url) => new URL(url).href);
+      assert.ok(profileLinks.every((url) => links.external.includes(url)));
+      const unexpectedExternal = links.external.filter((url) => !profileLinks.includes(url)
+        && !url.startsWith('https://example.invalid/') && !url.startsWith('https://doi.org/10.0000/'));
+      assert.deepEqual(unexpectedExternal, []);
       visit.diagnostic(JSON.stringify({ checkedUrls: links.requestCount, fixtureExternalLinks: links.external.length }));
 
       for (const query of ['离散傅里叶变换', 'Astro 架构混合查询', '搜索验收']) {

@@ -1,5 +1,6 @@
 ---
 import { Menu } from '@lucide/astro';
+import { profile } from '../../data/profile';
 import { messages, type Section } from '../../i18n/messages';
 import { sitePath } from '../../lib/urls';
 import ThemeToggle from '../ui/ThemeToggle.astro';
@@ -14,9 +15,8 @@ const { currentSection } = Astro.props;
 ---
 <header class="relative z-10 border-b border-line bg-page">
   <div class="site-container header-inner flex min-h-16 items-center justify-between gap-2">
-    <a href={sitePath('/')} class="inline-flex min-h-11 shrink-0 items-center gap-2.5 font-semibold tracking-tight text-ink">
-      <img src={sitePath('/favicon.svg')} alt="" width="28" height="28" class="hidden min-[400px]:block" />
-      {messages.siteName}
+    <a href={sitePath('/')} class="inline-flex min-h-11 min-w-0 items-center font-mono text-[0.8125rem] font-semibold text-ink hover:text-accent sm:text-sm">
+      {profile.identity}
     </a>
     <div class="desktop-nav hidden md:block">
       <Navigation currentSection={currentSection} />
@@ -39,7 +39,7 @@ const { currentSection } = Astro.props;
 <style>
   summary::-webkit-details-marker { display: none; }
   @media (min-width: 48rem) {
-    .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; min-height: 4.5rem; }
+    .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: clamp(0.75rem, 2vw, 2rem); min-height: 4.25rem; }
     .header-inner > a { justify-self: start; }
   }
 </style>

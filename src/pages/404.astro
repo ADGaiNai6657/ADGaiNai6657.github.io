@@ -1,16 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/layout/PageHeading.astro';
 import { messages, sectionPaths } from '../i18n/messages';
 import { sitePath } from '../lib/urls';
 
 const { title, description, homeLink } = messages.pages.notFound;
 ---
 <BaseLayout title={title} description={description} noindex>
-  <div class="mx-auto max-w-[55rem] py-16 sm:py-20">
-    <span class="accent-rule mb-6"></span>
-    <h1 class="display-title text-[clamp(2rem,4.4vw,3.25rem)]">{title}</h1>
-    <p class="mt-4 text-muted">{description}</p>
-    <a class="mt-6 inline-flex min-h-11 items-center bg-accent px-5 font-mono text-[0.8125rem] font-medium tracking-[0.1em] text-accent-on uppercase hover:opacity-90" href={sitePath(sectionPaths.home)}>
+  <div class="page-shell">
+    <PageHeading title={title} description={description} />
+    <a class="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href={sitePath(sectionPaths.home)}>
       {homeLink}
     </a>
   </div>
