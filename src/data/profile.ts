@@ -3,12 +3,12 @@ export const profile = {
   avatar: '',
   biography: '正在学习CS技术.',
   education: '南华大学 2025 - 至今',
-  skills: '。',  //技术栈
-  projects: '。', //项目经历
+  skills: '',  //技术栈
+  projects: '', //项目经历
   email: '20254500113@stu.usc.edu.cn',
   research: 'CDC。',
   githubProfile: 'https://github.com/ADGaiNai6657',
   githubRepositories: '', //仓库
   githubStatus: '',
-  contact: '。', //社交主页和联系方式
+  contact: '', //社交主页和联系方式
 } as const;
