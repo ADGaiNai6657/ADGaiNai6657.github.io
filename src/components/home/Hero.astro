@@ -1,5 +1,4 @@
 ---
-import { UserRound } from '@lucide/astro';
 import { profile } from '../../data/profile';
 import { messages, sectionPaths } from '../../i18n/messages';
 import { sitePath } from '../../lib/urls';
@@ -18,12 +17,13 @@ const { title, description, aboutLink } = messages.home;
       <span aria-hidden="true">→</span>
     </a>
   </div>
-  <div class="flex shrink-0 items-center gap-2.5 text-muted sm:flex-col sm:gap-3">
-    <div class="flex size-10 items-center justify-center border border-line bg-page sm:size-16 lg:size-20" aria-hidden="true">
-      <UserRound class="size-5 sm:size-7 lg:size-8" stroke-width={1.5} />
-    </div>
-    <p class="font-mono text-[0.75rem] tracking-wide">{profile.avatar}</p>
-  </div>
+  <img
+    src={sitePath('/avatar.jpg')}
+    alt="个人头像"
+    width="400"
+    height="400"
+    class="size-10 shrink-0 border border-line object-cover sm:size-16 lg:size-20"
+  />
 </section>
 
 <style>
