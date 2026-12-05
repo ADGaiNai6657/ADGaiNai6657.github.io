@@ -5,15 +5,15 @@ import { sitePath } from '../../lib/urls';
 
 const { title, aboutLink, researchFocus } = messages.home;
 ---
-<section class="grid-layout border-b border-control pt-9 pb-8 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-14">
-  <div class="md:col-span-8">
+<section class="brand-panel grid-layout mt-5 p-6 sm:mt-8 sm:p-10 lg:p-14">
+  <div class="min-w-0 motion-enter md:col-span-8">
     <h1 class="display-title home-title">{title.main + title.accent}</h1>
     <p class="mt-5 max-w-2xl text-lg text-muted sm:text-xl">{profile.biography}</p>
-    <a class="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-accent underline underline-offset-4" href={sitePath(sectionPaths.about)}>
+    <a class="motion-link mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-accent underline underline-offset-4" href={sitePath(sectionPaths.about)}>
       {aboutLink}<span aria-hidden="true">↗</span>
     </a>
   </div>
-  <aside class="min-w-0 border-t border-line pt-5 md:col-span-4 md:self-end md:border-t-0 md:border-l md:pt-0 md:pl-6">
+  <aside class="motion-enter motion-enter-later min-w-0 border-t border-line pt-5 md:col-span-4 md:self-end md:border-t-0 md:border-l md:pt-0 md:pl-6">
     <div class="flex items-start justify-between gap-4">
       <div class="min-w-0">
         <h2 class="meta-label">{researchFocus}</h2>

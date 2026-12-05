@@ -13,7 +13,7 @@ interface Props {
 
 const { entry, label, tags = entry.data.tags, heading: Heading = 'h2' } = Astro.props;
 ---
-<article class="grid min-w-0 gap-2 border-b border-line py-5 sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)] sm:gap-x-6 sm:py-6">
+<article class="interactive-row grid min-w-0 gap-2 border-b border-line py-5 sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)] sm:gap-x-6 sm:py-6">
   <div class="min-w-0 [overflow-wrap:anywhere]">
     {label && <p class="meta-label mb-1">{label}</p>}
     <ContentDates publishedAt={entry.data.publishedAt} updatedAt={entry.data.updatedAt} />

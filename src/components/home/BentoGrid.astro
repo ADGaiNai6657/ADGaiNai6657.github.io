@@ -14,7 +14,7 @@ const [blog, { entries: research }, projects] = await Promise.all([
 ---
 <Hero />
 <div class="grid-layout pt-8 pb-14 sm:pt-10 sm:pb-20">
-  <section class="min-w-0 md:col-span-8">
+  <section class="motion-enter motion-enter-later min-w-0 md:col-span-8">
     <RecentEntries
       title={home.recentResearch}
       entries={research}
@@ -24,7 +24,7 @@ const [blog, { entries: research }, projects] = await Promise.all([
       showDates
     />
   </section>
-  <div class="grid min-w-0 content-start gap-8 md:col-span-4 md:border-l md:border-line md:pl-6">
+  <div class="motion-enter motion-enter-later grid min-w-0 content-start gap-8 md:col-span-4 md:border-l md:border-line md:pl-6">
     <section>
       <RecentEntries
         title={home.featuredProjects}

@@ -6,8 +6,8 @@ interface Props {
 
 const { title, description } = Astro.props;
 ---
-<header class="section-header">
-  <h1 class="display-title">{title}</h1>
+<header class="section-header motion-enter">
+  <h1 class="display-title text-accent">{title}</h1>
   <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
     <p class="max-w-2xl text-base text-muted sm:text-lg">{description}</p>
     <slot />
