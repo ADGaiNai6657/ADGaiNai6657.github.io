@@ -6,7 +6,7 @@ export const profile = {
   skills: '',  //技术栈
   projects: '', //项目经历
   email: '20254500113@stu.usc.edu.cn',
-  research: 'CDC。',
+  research: 'Content-Defined Chunking - 基于内容的可变长度分块',
   githubProfile: 'https://github.com/ADGaiNai6657',
   githubRepositories: '', //仓库
   githubStatus: '',
