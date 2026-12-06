@@ -10,7 +10,8 @@ const facts = [
   { kicker: copy.kickers.research, label: copy.research, value: profile.research },
   { kicker: copy.kickers.projects, label: copy.projects, value: profile.projects },
   { kicker: copy.kickers.skills, label: copy.skills, value: profile.skills },
-].filter(({ value }) => value !== '');
+// ].filter(({ value }) => value !== '');
+].filter(({ value }) => Boolean(value));
 const contacts = [
   profile.githubProfile && { label: messages.home.github, href: profile.githubProfile, text: profile.githubProfile },
   profile.githubRepositories && { label: messages.home.projectLink, href: profile.githubRepositories, text: profile.githubRepositories },
