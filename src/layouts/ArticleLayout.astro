@@ -25,11 +25,11 @@ const contents = headings.filter(({ depth }) => depth === 2 || depth === 3);
 ---
 <BaseLayout title={title} description={description} currentSection={section} cover={cover} article={{ publishedAt, updatedAt }}>
   <article data-pagefind-body class="page-shell">
-    <a data-pagefind-ignore href={sitePath(sectionPaths[section])} class="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">{messages.content.back[section]}</a>
+    <a data-pagefind-ignore href={sitePath(sectionPaths[section])} class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"><span aria-hidden="true">←</span>{messages.content.back[section]}</a>
     <header class="section-header motion-enter max-w-[52rem] pt-3">
-      <p class="meta-label mb-3">{label}</p>
+      <p class="meta-label mb-3 text-accent">{label}</p>
       <h1 data-pagefind-meta="title" class="display-title article-title">{title}</h1>
-      <p class="mt-4 max-w-[var(--reading-width)] text-lg text-muted [overflow-wrap:anywhere]">{description}</p>
+      <p class="mt-4 max-w-[var(--reading-width)] text-[length:var(--text-body)] leading-relaxed text-muted [overflow-wrap:anywhere]">{description}</p>
       <div class="mt-5 space-y-3">
         <ContentDates publishedAt={publishedAt} updatedAt={updatedAt} minutes={minutes} />
         <TagList tags={tags} />

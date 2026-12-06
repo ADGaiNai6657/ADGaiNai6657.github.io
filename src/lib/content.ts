@@ -54,6 +54,11 @@ export function formatContentDate(date: string): string {
   return dateFormatter.format(new Date(`${date}T00:00:00Z`));
 }
 
+/** Compact ISO-like date for publication-index metadata columns: 2026.12.05 */
+export function formatIndexDate(date: string): string {
+  return date.replaceAll('-', '.');
+}
+
 export function entryPath(entry: { collection: CollectionKey; id: string }): string {
   return sitePath(`${sectionPaths[entrySection(entry)]}${entry.id}/`);
 }

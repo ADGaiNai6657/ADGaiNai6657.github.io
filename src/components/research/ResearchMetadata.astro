@@ -31,25 +31,25 @@ const doiUrl = paper?.doi && `https://doi.org/${paper.doi.split('/').map(encodeU
     ))}
     {doiUrl && (
       <div>
-        <dt class="text-sm text-muted">{labels.doi}</dt>
+        <dt class="meta-label">{labels.doi}</dt>
         <dd><a class="text-accent underline underline-offset-4" href={doiUrl}>{paper?.doi}</a></dd>
       </div>
     )}
     {paper?.sourceUrl && (
       <div>
-        <dt class="text-sm text-muted">{labels.source}</dt>
+        <dt class="meta-label">{labels.source}</dt>
         <dd><a class="text-accent underline underline-offset-4" href={paper.sourceUrl}>{paper.sourceUrl}</a></dd>
       </div>
     )}
     {repositoryUrl && (
       <div>
-        <dt class="text-sm text-muted">{labels.repository}</dt>
+        <dt class="meta-label">{labels.repository}</dt>
         <dd><a class="text-accent underline underline-offset-4" href={repositoryUrl}>{repositoryUrl}</a></dd>
       </div>
     )}
     {metrics.length > 0 && (
       <div class="sm:col-span-2">
-        <dt class="text-sm text-muted">{labels.metrics}</dt>
+        <dt class="meta-label">{labels.metrics}</dt>
         <dd>
           <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
             {metrics.map(({ name, value, unit }) => <li><span class="font-medium">{name}</span> {value}{unit ? ` ${unit}` : ''}</li>)}
@@ -59,7 +59,7 @@ const doiUrl = paper?.doi && `https://doi.org/${paper.doi.split('/').map(encodeU
     )}
     {relatedExperiments.length > 0 && (
       <div class="sm:col-span-2">
-        <dt class="text-sm text-muted">{labels.relatedExperiments}</dt>
+        <dt class="meta-label">{labels.relatedExperiments}</dt>
         <dd>
           <ul class="mt-1">
             {relatedExperiments.map((entry) => <li><a class="text-accent underline underline-offset-4" href={entryPath(entry)}>{entry.data.title}</a></li>)}

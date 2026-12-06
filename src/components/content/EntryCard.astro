@@ -1,28 +1,49 @@
 ---
 import type { CollectionEntry, CollectionKey } from 'astro:content';
-import { entryPath } from '../../lib/content';
-import ContentDates from './ContentDates.astro';
+import { entryPath, formatIndexDate } from '../../lib/content';
 import TagList from './TagList.astro';
 
 interface Props {
   entry: CollectionEntry<CollectionKey>;
   label?: string;
+  /** Secondary provenance metadata (venue, stack…) shown in the metadata column. */
+  detail?: string;
   tags?: readonly string[];
   heading?: 'h2' | 'h3';
+  /** row: publication index with a metadata column; stack: compact sidebar index. */
+  layout?: 'row' | 'stack';
 }
 
-const { entry, label, tags = entry.data.tags, heading: Heading = 'h2' } = Astro.props;
+const { entry, label, detail, tags = entry.data.tags, heading: Heading = 'h2', layout = 'row' } = Astro.props;
+const href = entryPath(entry);
 ---
-<article class="interactive-row grid min-w-0 gap-2 border-b border-line py-5 sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)] sm:gap-x-6 sm:py-6">
-  <div class="min-w-0 [overflow-wrap:anywhere]">
-    {label && <p class="meta-label mb-1">{label}</p>}
-    <ContentDates publishedAt={entry.data.publishedAt} updatedAt={entry.data.updatedAt} />
-  </div>
-  <div class="min-w-0">
-    <Heading class="text-xl leading-snug font-medium [overflow-wrap:anywhere]">
-      <a class="underline decoration-control underline-offset-4 hover:text-accent hover:decoration-accent" href={entryPath(entry)}>{entry.data.title}</a>
+{layout === 'row' ? (
+  <article class="group grid min-w-0 gap-x-6 gap-y-2 border-b border-line py-5 sm:grid-cols-[8.5rem_minmax(0,1fr)_1.25rem] sm:py-6">
+    <div class="flex min-w-0 flex-wrap items-baseline gap-x-3 [overflow-wrap:anywhere] sm:flex-col sm:gap-x-0 sm:gap-y-1.5">
+      <time class="meta-label" datetime={entry.data.publishedAt}>{formatIndexDate(entry.data.publishedAt)}</time>
+      {label && <p class="meta-label">{label}</p>}
+    </div>
+    <div class="min-w-0">
+      <Heading class="text-[length:var(--text-entry)] leading-snug font-semibold tracking-[-0.01em] [overflow-wrap:anywhere]">
+        <a class="underline-offset-4 hover:text-accent hover:underline" href={href}>{entry.data.title}</a>
+      </Heading>
+      <p class="mt-2 max-w-[var(--reading-width)] text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">{entry.data.description}</p>
+      {detail && <p class="meta-label mt-2 [overflow-wrap:anywhere]">{detail}</p>}
+      {tags.length > 0 && <div class="mt-3"><TagList tags={tags} /></div>}
+    </div>
+    <span aria-hidden="true" class="hidden pt-1 text-control transition-[color,transform] duration-160 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent sm:block">↗</span>
+  </article>
+) : (
+  <article class="group min-w-0 border-b border-line py-4">
+    <p class="meta-label flex flex-wrap items-baseline gap-x-3 [overflow-wrap:anywhere]">
+      <time datetime={entry.data.publishedAt}>{formatIndexDate(entry.data.publishedAt)}</time>
+      {label && <span>{label}</span>}
+    </p>
+    <Heading class="mt-2 text-base leading-snug font-semibold tracking-[-0.01em] [overflow-wrap:anywhere]">
+      <a class="motion-link inline-flex items-baseline gap-1.5 underline-offset-4 hover:text-accent hover:underline" href={href}>
+        {entry.data.title}<span aria-hidden="true" class="text-control group-hover:text-accent">↗</span>
+      </a>
     </Heading>
-    <p class="mt-2 max-w-[var(--reading-width)] text-muted [overflow-wrap:anywhere]">{entry.data.description}</p>
-    {tags.length > 0 && <div class="mt-3"><TagList tags={tags} /></div>}
-  </div>
-</article>
+    <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">{entry.data.description}</p>
+  </article>
+)}

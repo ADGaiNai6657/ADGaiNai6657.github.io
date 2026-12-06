@@ -2,44 +2,59 @@
 import SectionPage from '../components/layout/SectionPage.astro';
 import { profile } from '../data/profile';
 import { messages } from '../i18n/messages';
+import { sitePath } from '../lib/urls';
 
 const copy = messages.pages.about;
 const facts = [
-  { label: copy.education, value: profile.education },
-  { label: copy.research, value: profile.research },
-  { label: copy.projects, value: profile.projects },
-  { label: copy.skills, value: profile.skills },
+  { kicker: copy.kickers.education, label: copy.education, value: profile.education },
+  { kicker: copy.kickers.research, label: copy.research, value: profile.research },
+  { kicker: copy.kickers.projects, label: copy.projects, value: profile.projects },
+  { kicker: copy.kickers.skills, label: copy.skills, value: profile.skills },
 ].filter(({ value }) => value !== '');
+const contacts = [
+  profile.githubProfile && { label: messages.home.github, href: profile.githubProfile, text: profile.githubProfile },
+  profile.githubRepositories && { label: messages.home.projectLink, href: profile.githubRepositories, text: profile.githubRepositories },
+  profile.email && { label: copy.email, href: `mailto:${profile.email}`, text: profile.email },
+].filter(Boolean) as { label: string; href: string; text: string }[];
 ---
 <SectionPage section="about">
   <div class="grid-layout">
-    <section class="md:col-span-4">
-      <h2 class="text-2xl font-medium [overflow-wrap:anywhere]">{profile.identity}</h2>
-      <p class="mt-3 text-muted">{profile.biography}</p>
+    <section class="min-w-0 md:col-span-4">
+      <img
+        src={sitePath(profile.avatar || '/avatar.jpg')}
+        alt={profile.identity}
+        width="400"
+        height="400"
+        class="size-20 border border-line object-cover"
+      />
+      <h2 class="mt-5 text-[1.75rem] font-bold tracking-[-0.02em] [overflow-wrap:anywhere]">{profile.identity}</h2>
+      <p class="mt-3 text-[length:var(--text-body)] leading-relaxed text-muted">{profile.biography}</p>
+      {contacts.length > 0 && (
+        <div class="mt-8 border-t border-line pt-5">
+          <h3 class="meta-label">{copy.kickers.contact} / {messages.home.contact}</h3>
+          <ul class="mt-3 space-y-2 text-[0.9375rem] [overflow-wrap:anywhere]">
+            {contacts.map(({ label, href, text }) => (
+              <li>
+                <a href={href} class="text-accent underline underline-offset-4">{text}</a>
+                <span class="meta-label ml-2">{label}</span>
+              </li>
+            ))}
+          </ul>
+          {profile.githubStatus && <p class="mt-3 text-sm text-muted">{profile.githubStatus}</p>}
+          {profile.contact && <p class="mt-3 text-sm text-muted">{profile.contact}</p>}
+        </div>
+      )}
     </section>
     <dl class="min-w-0 border-t border-line md:col-span-8">
-      {facts.map(({ label, value }) => (
-        <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
-          <dt class="meta-label">{label}</dt>
-          <dd class="min-w-0 [overflow-wrap:anywhere]">{value}</dd>
+      {facts.map(({ kicker, label, value }) => (
+        <div class="grid gap-2 border-b border-line py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+          <dt>
+            <span class="meta-label block">{kicker}</span>
+            <span class="mt-1 block text-sm font-medium text-ink">{label}</span>
+          </dt>
+          <dd class="min-w-0 text-[0.9375rem] leading-relaxed [overflow-wrap:anywhere]">{value}</dd>
         </div>
       ))}
-      <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
-        <dt class="meta-label">{messages.home.contact}</dt>
-        <dd class="min-w-0 space-y-2 [overflow-wrap:anywhere]">
-          {profile.githubProfile && (
-            <p><a href={profile.githubProfile} class="text-accent underline underline-offset-4">{profile.githubProfile}</a></p>
-          )}
-          {profile.githubRepositories && (
-            <p><a href={profile.githubRepositories} class="text-accent underline underline-offset-4">{profile.githubRepositories}</a></p>
-          )}
-          {profile.githubStatus && <p>{profile.githubStatus}</p>}
-          {profile.contact && <p>{profile.contact}</p>}
-          {profile.email && (
-            <p><a href={`mailto:${profile.email}`} class="text-accent underline underline-offset-4">{profile.email}</a></p>
-          )}
-        </dd>
-      </div>
     </dl>
   </div>
 </SectionPage>

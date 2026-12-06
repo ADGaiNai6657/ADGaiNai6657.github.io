@@ -6,17 +6,23 @@ import PageHeading from './PageHeading.astro';
 interface Props {
   section: Exclude<Section, 'home'>;
   empty?: boolean;
+  stats?: string;
 }
 
-const { section, empty = false } = Astro.props;
+const { section, empty = false, stats } = Astro.props;
 const page = messages.pages[section];
 ---
 <BaseLayout title={page.title} description={page.description} currentSection={section}>
   <div class="page-shell">
-    <PageHeading title={page.title} description={page.description}>
+    <PageHeading title={page.title} description={page.description} kicker={page.kicker} stats={stats}>
       <slot name="subtitle-actions" />
     </PageHeading>
-    {empty && 'empty' in page && <p class="text-muted">{page.empty}</p>}
+    {empty && 'empty' in page && (
+      <div class="border-y border-line py-10">
+        <p class="meta-label mb-3">{page.kicker} / 00</p>
+        <p class="text-muted">{page.empty}</p>
+      </div>
+    )}
     <slot />
   </div>
 </BaseLayout>

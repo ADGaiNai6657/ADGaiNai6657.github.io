@@ -1,21 +1,38 @@
 @import 'tailwindcss';
 
+/*
+ * Academic Minimalism × Swiss Typography
+ * Design tokens: paper-white light mode, independent neutral dark mode,
+ * one restrained cobalt accent. Typography and the 12-column grid carry
+ * the visual identity; no decorative backgrounds.
+ */
 :root {
   color-scheme: light;
-  --brand: #002fa7;
-  --page: light-dark(#f7f9ff, #0e1528);
-  --surface: light-dark(#ffffff, #17223b);
-  --wash: light-dark(#eaf0ff, #1a2b50);
-  --ink: light-dark(#14203a, #f0f4ff);
-  --muted: light-dark(#485777, #b6c3e3);
-  --line: light-dark(#cbd6ee, #354366);
-  --control: light-dark(#6275a2, #8093bf);
-  --accent: light-dark(var(--brand), #9bb8ff);
-  --accent-on: light-dark(#ffffff, #0e1528);
-  --gutter: clamp(1rem, 4vw, 3.5rem);
-  --grid-gap: clamp(1.25rem, 3.5vw, 3rem);
-  --page-space: clamp(2.5rem, 6vw, 5.5rem);
+  --brand: #0044cc;
+  --page: light-dark(#f7f7f4, #121212);
+  --surface: light-dark(#fdfdfb, #1a1a1a);
+  --wash: light-dark(#efefea, #212121);
+  --ink: light-dark(#171717, #ececea);
+  --muted: light-dark(#666666, #a0a09a);
+  --line: light-dark(#d4d4d4, #343434);
+  --control: light-dark(#8c8c8c, #7a7a7a);
+  --accent: light-dark(#0044cc, #7aa2ff);
+  --accent-on: light-dark(#ffffff, #101014);
+
+  /* 8px base unit; 24px desktop gutter; 1280px max content width. */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --grid-gap: clamp(1rem, 2vw, 1.5rem);
+  --page-space: clamp(2.5rem, 6vw, 5rem);
   --reading-width: 43rem;
+
+  /* Typographic scale: strong hierarchy, clamp() for CJK + narrow screens. */
+  --text-hero: clamp(2.75rem, 8vw, 6rem);
+  --text-article: clamp(2rem, 4.2vw, 3rem);
+  --text-section: clamp(1.625rem, 2.6vw, 2rem);
+  --text-entry: 1.1875rem;
+  --text-body: 1.0625rem;
+  --text-meta: 0.75rem;
+  --text-nav: 0.8125rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,16 +44,19 @@
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
+  --color-wash: var(--wash);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-control: var(--control);
   --color-accent: var(--accent);
   --color-accent-on: var(--accent-on);
+  /* Local-first stacks: no webfont downloads. CJK falls through per glyph. */
   --font-sans:
-    'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB',
-    'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    'Helvetica Neue', Inter, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, Arial, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --radius-*: initial;
 }
 
@@ -45,11 +65,12 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
-  letter-spacing: -0.025em;
-  line-height: 1.18;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 ::selection {
@@ -67,7 +88,7 @@ a, button, input, select, summary {
 }
 
 .site-container {
-  width: min(100% - 2 * var(--gutter), 76rem);
+  width: min(100% - 2 * var(--gutter), 80rem);
   margin-inline: auto;
 }
 
@@ -75,6 +96,7 @@ a, button, input, select, summary {
   padding-block: var(--page-space);
 }
 
+/* Editorial section rule: hairline + short cobalt bar as brand geometry. */
 .section-header {
   position: relative;
   border-bottom: 1px solid var(--line);
@@ -93,21 +115,28 @@ a, button, input, select, summary {
 }
 
 .display-title {
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 300;
+  font-size: var(--text-section);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
-.home-title { font-size: clamp(2.25rem, 4.5vw, 3.75rem); }
+.hero-title {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
 
 .meta-label {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--text-meta);
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .grid-layout {
@@ -120,33 +149,11 @@ a, button, input, select, summary {
   .grid-layout { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 }
 
-.brand-panel {
-  --surface: var(--brand);
-  --ink: #ffffff;
-  --muted: #e0eaff;
-  --line: #7192e8;
-  --control: #92adf5;
-  --accent: #ffffff;
-  --accent-on: var(--brand);
-  color-scheme: dark;
-  color: var(--ink);
-  background: var(--brand);
-}
-
-.interactive-row {
-  transition: background-color 170ms ease, border-color 170ms ease;
-}
-
-.interactive-row:is(:hover, :focus-within) {
-  border-color: var(--accent);
-  background-color: var(--wash);
-}
-
 .motion-link span[aria-hidden='true'] {
   display: inline-block;
 }
 
-.research-group:target > h2 { color: var(--accent); }
+.research-group:target h2 { color: var(--accent); }
 
 @keyframes enter {
   from { transform: translateY(0.5rem); }
@@ -166,5 +173,5 @@ a, button, input, select, summary {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a, button, input, select, summary, .interactive-row { transition: none; }
+  a, button, input, select, summary { transition: none; }
 }

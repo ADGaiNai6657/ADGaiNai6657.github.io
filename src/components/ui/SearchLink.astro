@@ -9,7 +9,7 @@ const href = sitePath('/search/');
   href={href}
   aria-label={messages.navigation.search}
   aria-current={Astro.url.pathname === href ? 'page' : undefined}
-  class="flex size-11 shrink-0 items-center justify-center border border-control text-muted hover:bg-wash hover:text-accent aria-[current=page]:bg-wash aria-[current=page]:text-accent"
+  class="flex size-11 shrink-0 items-center justify-center text-muted hover:text-accent aria-[current=page]:text-accent"
 >
-  <Search size={20} aria-hidden="true" />
+  <Search size={18} aria-hidden="true" />
 </a>

@@ -6,28 +6,35 @@ import { messages } from '../../i18n/messages';
 import { getResearchEntries } from '../../lib/content';
 
 const { entries } = await getResearchEntries();
-const { researchKinds: kinds, researchGroups, emptyGroup } = messages.content;
+const { researchKinds: kinds, researchKindKickers: kickers, researchGroups, emptyGroup, recordCount } = messages.content;
 ---
-<SectionPage section="research" empty={entries.length === 0}>
+<SectionPage section="research" empty={entries.length === 0} stats={recordCount(entries.length)}>
   <Fragment slot="subtitle-actions">
     {entries.length > 0 && (
       <nav aria-label={researchGroups} class="ml-auto flex flex-wrap justify-end gap-x-5 text-sm font-medium text-accent">
-        {researchKinds.map((kind) => (
-          <a href={`#${kind}`} class="inline-flex min-h-11 items-center underline underline-offset-4">{kinds[kind]}</a>
+        {researchKinds.map((kind, position) => (
+          <a href={`#${kind}`} class="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
+            <span class="meta-label text-accent">{String(position + 1).padStart(2, '0')}</span>{kinds[kind]}
+          </a>
         ))}
       </nav>
     )}
   </Fragment>
   {entries.length > 0 && (
-    <div class="grid gap-8 sm:gap-12">
-      {researchKinds.map((kind) => {
+    <div class="grid gap-10 sm:gap-14">
+      {researchKinds.map((kind, position) => {
         const group = entries.filter(({ data }) => data.kind === kind);
         return (
-          <section id={kind} class="research-group grid-layout scroll-mt-6 border-t border-line pt-5 first:border-t-0 first:pt-0">
-            <h2 class="text-2xl font-medium md:col-span-3">{kinds[kind]}</h2>
+          <section id={kind} class="research-group grid-layout scroll-mt-6 border-t border-line pt-6 first:border-t-0 first:pt-0">
+            <div class="min-w-0 md:col-span-3">
+              <p class="meta-label"><span class="text-accent">{String(position + 1).padStart(2, '0')}</span> / {kickers[kind]} · {group.length}</p>
+              <h2 class="mt-2 text-[1.375rem] font-bold tracking-[-0.02em]">{kinds[kind]}</h2>
+            </div>
             {group.length > 0 ? (
               <ul class="min-w-0 md:col-span-9 [&>li:first-child>article]:pt-0">
-                {group.map((entry) => <li><EntryCard entry={entry} heading="h3" /></li>)}
+                {group.map((entry) => (
+                  <li><EntryCard entry={entry} heading="h3" detail={entry.data.paper?.venue} /></li>
+                ))}
               </ul>
             ) : <p class="text-muted md:col-span-9">{emptyGroup}</p>}
           </section>
