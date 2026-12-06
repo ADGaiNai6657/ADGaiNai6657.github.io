@@ -9,9 +9,9 @@ interface Props {
 const { tags, label = messages.content.tag } = Astro.props;
 ---
 {tags.length > 0 && (
-  <ul aria-label={label} class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted">
+  <ul aria-label={label} class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-[length:var(--text-meta)] text-muted">
     {tags.map((tag) => (
-      <li class="min-w-0 max-w-full [overflow-wrap:anywhere]"><span aria-hidden="true" class="mr-1 font-mono">#</span>{tag}</li>
+      <li class="min-w-0 max-w-full [overflow-wrap:anywhere]"><span aria-hidden="true" class="mr-1 text-control">#</span>{tag}</li>
     ))}
   </ul>
 )}

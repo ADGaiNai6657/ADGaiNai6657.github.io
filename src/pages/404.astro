@@ -8,7 +8,7 @@ const { title, description, homeLink } = messages.pages.notFound;
 ---
 <BaseLayout title={title} description={description} noindex>
   <div class="page-shell">
-    <PageHeading title={title} description={description} />
+    <PageHeading title={title} description={description} kicker={messages.pages.notFound.kicker} />
     <a class="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href={sitePath(sectionPaths.home)}>
       {homeLink}
     </a>

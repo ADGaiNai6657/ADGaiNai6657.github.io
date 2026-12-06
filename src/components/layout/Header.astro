@@ -15,7 +15,8 @@ const { currentSection } = Astro.props;
 ---
 <header class="relative z-10 border-b border-line bg-page">
   <div class="site-container header-inner flex min-h-16 items-center justify-between gap-2">
-    <a href={sitePath('/')} class="inline-flex min-h-11 min-w-0 items-center font-mono text-[0.8125rem] font-semibold text-accent hover:text-ink sm:text-sm">
+    <a href={sitePath('/')} class="inline-flex min-h-11 min-w-0 items-center gap-2 text-[0.9375rem] font-bold tracking-tight text-ink hover:text-accent">
+      <span class="size-1.5 shrink-0 bg-accent" aria-hidden="true"></span>
       {profile.identity}
     </a>
     <div class="desktop-nav hidden md:block">
@@ -25,7 +26,7 @@ const { currentSection } = Astro.props;
       <SearchLink />
       <ThemeToggle />
       <details class="mobile-nav relative md:hidden">
-        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-control text-muted hover:bg-wash hover:text-ink" aria-label={messages.navigation.menu}>
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center text-muted hover:text-ink" aria-label={messages.navigation.menu}>
           <Menu size={20} aria-hidden="true" />
         </summary>
         <div class="mobile-panel absolute top-[calc(100%+0.5rem)] right-0 min-w-40 border border-line bg-surface p-2">

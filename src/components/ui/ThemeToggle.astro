@@ -2,17 +2,17 @@
 import { ChevronDown } from '@lucide/astro';
 import { messages } from '../../i18n/messages';
 ---
-<label class="theme-picker relative items-center border border-control text-muted" hidden>
+<label class="theme-picker relative items-center text-muted hover:text-ink" hidden>
   <select
     data-theme-select
     aria-label={messages.theme.label}
-    class="min-h-11 w-full cursor-pointer appearance-none bg-transparent pr-6 pl-2 font-mono text-[0.8125rem] tracking-wide"
+    class="min-h-11 w-full cursor-pointer appearance-none bg-transparent pr-5 pl-1 font-mono text-[length:var(--text-meta)] tracking-[0.04em]"
   >
     <option value="system">{messages.theme.system}</option>
     <option value="light">{messages.theme.light}</option>
     <option value="dark">{messages.theme.dark}</option>
   </select>
-  <ChevronDown size={13} aria-hidden="true" class="pointer-events-none absolute right-2" />
+  <ChevronDown size={12} aria-hidden="true" class="pointer-events-none absolute right-1" />
 </label>
 
 <style>

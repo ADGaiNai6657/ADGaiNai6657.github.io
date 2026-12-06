@@ -9,12 +9,12 @@ const { headings } = Astro.props;
 const { contents } = messages.content;
 ---
 <details open data-pagefind-ignore class="mb-8 min-w-0 border-y border-line py-3 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:mb-0 lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto lg:border-y-0 lg:border-l lg:py-0 lg:pl-5">
-  <summary class="min-h-8 cursor-pointer font-medium text-ink">{contents}</summary>
+  <summary class="min-h-8 cursor-pointer text-[0.8125rem] font-semibold tracking-[0.04em] text-ink">{contents}</summary>
   <nav aria-label={contents}>
-    <ul class="space-y-1 pt-2 text-sm text-muted">
+    <ul class="space-y-0.5 pt-2 text-[0.8125rem] leading-relaxed text-muted">
       {headings.map(({ depth, slug, text }) => (
         <li class:list={[depth === 3 && 'pl-3']}>
-          <a href={`#${encodeURIComponent(slug)}`} class="inline-block break-words py-1 underline decoration-line underline-offset-4 hover:text-accent">{text}</a>
+          <a href={`#${encodeURIComponent(slug)}`} class="inline-block break-words py-1 underline-offset-4 hover:text-accent hover:underline">{text}</a>
         </li>
       ))}
     </ul>

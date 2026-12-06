@@ -1,7 +1,12 @@
+/*
+ * Article reading system: modern academic publication typography.
+ * 17px body, 1.8 line height, generous paragraph rhythm, ruled h2 sections.
+ */
 .display-title.article-title {
-  font-size: clamp(2rem, 4.4vw, 3.75rem);
-  letter-spacing: -0.035em;
-  line-height: 1.13;
+  font-size: var(--text-article);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
 }
 
 .article-metadata {
@@ -9,29 +14,46 @@
   gap: 1rem 1.5rem;
   margin-block-end: 2rem;
   border-block: 1px solid var(--line);
-  padding-block: 1rem;
+  padding-block: 1.25rem;
   overflow-wrap: anywhere;
+  font-size: 0.9375rem;
 }
 
 .article-prose {
   overflow-wrap: anywhere;
+  font-size: var(--text-body);
   line-height: 1.8;
 }
 
 .article-prose > * + * {
-  margin-block-start: 1.15em;
+  margin-block-start: 1.3em;
 }
 
 .article-prose :is(h2, h3, h4) {
-  margin-block-start: 1.75em;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.35;
   scroll-margin-block-start: 1.5rem;
 }
 
-.article-prose h2 { font-size: 1.5rem; }
-.article-prose h3 { font-size: 1.25rem; }
-.article-prose h4 { font-size: 1.125rem; }
+.article-prose h2 {
+  margin-block-start: 2.6em;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1.1em;
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+}
+
+.article-prose h3 {
+  margin-block-start: 2em;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.article-prose h4 {
+  margin-block-start: 1.6em;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
 
 .article-prose :is(h2, h3, h4):target { color: var(--accent); }
 
@@ -44,15 +66,30 @@
 .article-prose ul { list-style: disc; }
 .article-prose ol { list-style: decimal; }
 .article-prose :is(ul, ol) { padding-inline-start: 1.5em; }
+.article-prose li + li { margin-block-start: 0.35em; }
+
 .article-prose blockquote {
-  border-inline-start: 2px solid var(--line);
-  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 1.25rem;
   color: var(--muted);
+}
+
+.article-prose hr {
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  margin-block: 2.5em;
 }
 
 .article-prose img {
   max-width: 100%;
   height: auto;
+}
+
+.article-prose :not(pre) > code {
+  background: var(--wash);
+  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
 }
 
 .article-prose pre:not(.expressive-code pre),
@@ -63,9 +100,15 @@
 }
 
 .article-prose pre:not(.expressive-code pre) { padding: 1rem; }
+
+.article-prose table {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
 .article-prose :is(th, td) {
   border-bottom: 1px solid var(--line);
-  padding: 0.5em 0.7em;
+  padding: 0.55em 0.8em;
   text-align: start;
 }
 

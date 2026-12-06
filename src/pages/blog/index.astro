@@ -7,7 +7,7 @@ import { defaultLocale, messages } from '../../i18n/messages';
 import { getPublicEntries } from '../../lib/content';
 
 const entries = await getPublicEntries('blog');
-const { category, tag, categories } = messages.content;
+const { category, tag, categories, recordCount } = messages.content;
 const tags = [...new Set(entries.flatMap(({ data }) => data.tags))].sort((a, b) => a.localeCompare(b, defaultLocale));
 const filters = [
   {
@@ -20,7 +20,7 @@ const filters = [
   },
 ];
 ---
-<SectionPage section="blog" empty={entries.length === 0}>
+<SectionPage section="blog" empty={entries.length === 0} stats={recordCount(entries.length)}>
   {entries.length > 0 && (
     <FilteredList filters={filters}>
       <ul class="border-t border-line">

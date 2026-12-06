@@ -35,10 +35,10 @@ const readingMinutes: unknown = remarkPluginFrontmatter.readingMinutes;
     <ArticleNavigation previous={previous} next={next} />
     {related.length > 0 && (
       <section class="mt-10 border-t border-line pt-6">
-        <h2 class="text-xl font-medium">{messages.content.relatedArticles}</h2>
+        <h2 class="text-lg font-bold tracking-[-0.02em]">{messages.content.relatedArticles}</h2>
         <ul class="mt-3 space-y-2">
           {related.map((article) => (
-            <li><a href={entryPath(article)} class="text-accent underline underline-offset-4">{article.data.title}</a></li>
+            <li><a href={entryPath(article)} class="font-medium text-accent underline underline-offset-4">{article.data.title}</a></li>
           ))}
         </ul>
       </section>

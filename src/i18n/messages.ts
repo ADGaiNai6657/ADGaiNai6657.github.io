@@ -37,6 +37,7 @@ export const messages = {
   },
   search: {
     title: '全文搜索',
+    kicker: 'SEARCH',
     description: '搜索已公开的博客、科研记录和项目。',
     label: '关键词',
     submit: '搜索',
@@ -85,7 +86,13 @@ export const messages = {
       experiment: '实验记录',
       note: '研究笔记',
     } satisfies Record<(typeof researchKinds)[number], string>,
+    recordCount: (value: number) => `共 ${value} 条记录`,
     researchGroups: '科研分类',
+    researchKindKickers: {
+      paper: 'PAPERS',
+      experiment: 'EXPERIMENTS',
+      note: 'NOTES',
+    } satisfies Record<(typeof researchKinds)[number], string>,
     emptyGroup: '此分类暂无公开记录。',
     projectStatuses: {
       completed: '已完成',
@@ -108,8 +115,10 @@ export const messages = {
   home: {
     title: { main: '技术笔记', accent: '与研究' },
     description: '技术笔记、内容定义分块研究与项目记录。',
+    eyebrow: 'PERSONAL RESEARCH INDEX',
     aboutLink: '个人简介',
     researchFocus: '研究方向',
+    kickers: { research: 'RESEARCH', project: 'PROJECT', blog: 'BLOG' },
     featuredProjects: '精选项目',
     projectLink: '查看项目',
     recentBlog: '近期博客',
@@ -122,30 +131,42 @@ export const messages = {
   pages: {
     blog: {
       title: '博客',
+      kicker: 'BLOG',
       description: '技术文章、学习笔记和阶段性思考。',
       empty: '暂无公开文章。',
     },
     research: {
       title: '科研',
+      kicker: 'RESEARCH',
       description: '论文阅读、实验记录与研究笔记。',
       empty: '暂无公开科研记录。',
     },
     project: {
       title: '项目',
+      kicker: 'PROJECT',
       description: '开源项目、课程设计与其他作品。',
       empty: '暂无公开项目。',
     },
     about: {
       title: '关于',
+      kicker: 'ABOUT',
       description: '个人资料与联系方式。',
       education: '教育经历',
       skills: '技术栈',
       research: '研究兴趣',
       projects: '项目经历',
       email: '电子邮件',
+      kickers: {
+        education: 'EDUCATION',
+        research: 'RESEARCH',
+        projects: 'PROJECTS',
+        skills: 'STACK',
+        contact: 'CONTACT',
+      },
     },
     notFound: {
       title: '找不到此页面',
+      kicker: '404',
       description: '请检查网址，或从首页选择要访问的栏目。',
       homeLink: '返回首页',
     },

@@ -19,7 +19,7 @@ const navigation = [
     {navigation.map(({ entry, label, rel }) => entry && (
       <a href={entryPath(entry)} rel={rel} class="block min-w-0 border-l border-line pl-4 hover:border-accent">
         <span class="meta-label block">{label}</span>
-        <span class="mt-1 block break-words text-accent underline underline-offset-4">{entry.data.title}</span>
+        <span class="mt-1.5 block break-words text-base font-semibold underline-offset-4 hover:text-accent hover:underline">{entry.data.title}</span>
       </a>
     ))}
   </nav>

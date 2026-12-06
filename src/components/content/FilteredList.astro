@@ -9,19 +9,19 @@ const { filters } = Astro.props;
 const { all, reset, noMatches } = messages.content;
 ---
 <div data-filter-list>
-  <form data-filter-controls hidden class="mb-6 flex-wrap items-end gap-4 border-b border-line pb-5">
+  <form data-filter-controls hidden class="mb-6 flex-wrap items-end gap-x-6 gap-y-4 border-b border-line pb-5">
     {filters.map(({ key, label, options }) => (
-      <label class="grid min-w-0 max-w-full basis-36 grid-cols-[minmax(0,1fr)] gap-1 text-sm font-medium text-muted">
-        {label}
-        <select name={key} aria-label={label} class="min-h-11 w-full min-w-0 truncate border border-control bg-surface px-2 text-ink">
+      <label class="grid min-w-0 max-w-full basis-36 grid-cols-[minmax(0,1fr)] gap-1">
+        <span class="meta-label">{label}</span>
+        <select name={key} aria-label={label} class="min-h-11 w-full min-w-0 cursor-pointer truncate border-b border-control bg-transparent px-0 text-sm text-ink hover:border-accent">
           <option value="">{all}</option>
           {options.map(({ value, label }) => <option value={value}>{label}</option>)}
         </select>
       </label>
     ))}
-    <button type="reset" class="min-h-11 cursor-pointer px-2 text-sm font-medium text-accent underline underline-offset-4">{reset}</button>
+    <button type="reset" class="min-h-11 cursor-pointer px-0 text-sm font-medium text-accent underline underline-offset-4">{reset}</button>
   </form>
-  <p data-filter-empty role="status" hidden class="border border-dashed border-line px-5 py-8 text-muted">{noMatches}</p>
+  <p data-filter-empty role="status" hidden class="border-y border-line py-6 text-sm text-muted">{noMatches}</p>
   <slot />
 </div>
 

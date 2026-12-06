@@ -7,7 +7,7 @@ import { defaultLocale, messages } from '../../i18n/messages';
 import { getPublicEntries } from '../../lib/content';
 
 const entries = await getPublicEntries('projects');
-const { status, type, projectStatuses: statuses } = messages.content;
+const { status, type, projectStatuses: statuses, recordCount } = messages.content;
 const types = [...new Set(entries.map(({ data }) => data.type))].sort((a, b) => a.localeCompare(b, defaultLocale));
 const filters = [
   {
@@ -20,13 +20,13 @@ const filters = [
   },
 ];
 ---
-<SectionPage section="project" empty={entries.length === 0}>
+<SectionPage section="project" empty={entries.length === 0} stats={recordCount(entries.length)}>
   {entries.length > 0 && (
     <FilteredList filters={filters}>
       <ul class="border-t border-line">
         {entries.map((entry) => (
           <li data-filter-values={JSON.stringify({ status: [entry.data.status], type: [entry.data.type] })}>
-            <EntryCard entry={entry} label={`${statuses[entry.data.status]} · ${entry.data.type}`} />
+            <EntryCard entry={entry} label={`${statuses[entry.data.status]} · ${entry.data.type}`} detail={entry.data.stack.join(' · ')} />
           </li>
         ))}
       </ul>
