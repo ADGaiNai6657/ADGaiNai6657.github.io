@@ -1,9 +1,9 @@
 export const profile = {
   identity: 'ADGaiNai6657',
-  avatar: '',
+  avatar: '', //头像
   biography: '正在学习CS技术.',
-  education: '南华大学 2025 - 至今',
-  skills: '',  //技术栈
+  education: '南华大学 软件工程 2025 - 至今',
+  skills: '仍在探索中......',  //技术栈
   projects: 'A07 前端搭建', //项目经历
   email: '20254500113@stu.usc.edu.cn',
   research: 'Content-Defined Chunking - 基于内容的可变长度分块',
