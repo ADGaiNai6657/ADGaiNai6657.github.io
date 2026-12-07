@@ -12,10 +12,14 @@ interface Props {
   heading?: 'h2' | 'h3';
   /** row: publication index with a metadata column; stack: compact sidebar index. */
   layout?: 'row' | 'stack';
+  /** compact: home-page teaser density (2-line summary, ≤2 tags); default: full index. */
+  density?: 'default' | 'compact';
 }
 
-const { entry, label, detail, tags = entry.data.tags, heading: Heading = 'h2', layout = 'row' } = Astro.props;
+const { entry, label, detail, tags = entry.data.tags, heading: Heading = 'h2', layout = 'row', density = 'default' } = Astro.props;
 const href = entryPath(entry);
+const compact = density === 'compact';
+const shownTags = compact ? tags.slice(0, 2) : tags;
 ---
 {layout === 'row' ? (
   <article class="group grid min-w-0 gap-x-6 gap-y-2 border-b border-line py-5 sm:grid-cols-[8.5rem_minmax(0,1fr)_1.25rem] sm:py-6">
@@ -27,9 +31,9 @@ const href = entryPath(entry);
       <Heading class="text-[length:var(--text-entry)] leading-snug font-semibold tracking-[-0.01em] [overflow-wrap:anywhere]">
         <a class="underline-offset-4 hover:text-accent hover:underline" href={href}>{entry.data.title}</a>
       </Heading>
-      <p class="mt-2 max-w-[var(--reading-width)] text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">{entry.data.description}</p>
+      <p class:list={['mt-2 max-w-[var(--reading-width)] text-sm leading-relaxed text-muted [overflow-wrap:anywhere]', compact && 'line-clamp-2']}>{entry.data.description}</p>
       {detail && <p class="meta-label mt-2 [overflow-wrap:anywhere]">{detail}</p>}
-      {tags.length > 0 && <div class="mt-3"><TagList tags={tags} /></div>}
+      {shownTags.length > 0 && <div class="mt-3"><TagList tags={shownTags} /></div>}
     </div>
     <span aria-hidden="true" class="hidden pt-1 text-control transition-[color,transform] duration-160 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent sm:block">↗</span>
   </article>

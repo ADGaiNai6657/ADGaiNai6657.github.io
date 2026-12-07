@@ -10,10 +10,11 @@ interface Props {
   href: string;
   linkLabel: string;
   layout?: 'row' | 'stack';
+  density?: 'default' | 'compact';
   limit?: number;
 }
 
-const { title, kicker, index, items, href, linkLabel, layout = 'row', limit = 3 } = Astro.props;
+const { title, kicker, index, items, href, linkLabel, layout = 'row', density = 'default', limit = 3 } = Astro.props;
 ---
 <header class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-line pb-4">
   <div class="min-w-0">
@@ -26,6 +27,6 @@ const { title, kicker, index, items, href, linkLabel, layout = 'row', limit = 3 
 </header>
 <ul class="min-w-0">
   {items.slice(0, limit).map(({ entry, label }) => (
-    <li><EntryCard entry={entry} label={label} heading="h3" layout={layout} /></li>
+    <li><EntryCard entry={entry} label={label} heading="h3" layout={layout} density={density} /></li>
   ))}
 </ul>
