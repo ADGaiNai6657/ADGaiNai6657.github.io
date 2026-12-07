@@ -47,7 +47,9 @@
 
 - 内容最大宽度 `80rem`（1280px），`.site-container` 统一对齐导航 / Hero / 内容 / 页脚。
 - 十二列 `.grid-layout`，≥768px 生效；桌面列距 `--grid-gap` 24px；8px 基础间距单位。
-- 首页非对称构图：Hero 7:5（右栏 `self-end` 下沉），索引区 8:4（右栏细线分隔）。
+- 首页非对称构图统一 **8:4**：Hero 与索引区共用同一十二列基准、同一纵向分割线 x 与
+  `md:pl-6` 内距，右栏 `self-end` 下沉；研究方向与精选项目的文字起始位置纵向连续。
+  （曾比较 7:5：右栏文字 x 与索引区错位，故弃用。）
 - 移动端按内容优先级折叠为单列。
 
 ## 4. 组件语言
@@ -55,6 +57,11 @@
 - 出版物目录式列表：`EntryCard`（`layout="row"` 元数据列 + 标题 + 摘要 + 出处行 + 标签 + ↗；
   `layout="stack"` 用于首页侧栏）。全站 Blog / Research / Project / 首页共用，不做卡片化。
   `detail` 只承载真实元数据：paper 的 `venue`、project 的 `stack`，不虚构内容。
+  `density="compact"` 仅用于首页科研导览：摘要 `line-clamp-2`、标签 ≤2 个（无 +N 计数），
+  标题/日期/分类/↗ 保留；Research 等栏目页用 `default` 保持信息完整。
+- Hero 研究方向三级层级：`meta-label` 小标 → 英文主标题 22px/600（`--ink`）→
+  中文说明 15px/400（`--muted`）；数据源 `profile.research.{title,summary}`，
+  About 以 `title - summary` 拼接保持原文本。头像置于小标同行右侧，低视觉权重。
 - 栏目 masthead：`PageHeading` 的 kicker 行左为英文 kicker、右为 `stats` 记录计数；
   空栏目为细线夹住的编辑式空态（`kicker / 00` + 提示文案），不占过多首页空间。
 - Research 分组头：等宽编号 + 英文 kicker + 组内计数（`01 / PAPERS · 5`）+ 中文标题；

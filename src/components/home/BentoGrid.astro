@@ -19,6 +19,7 @@ const blocks = [
     href: sitePath(sectionPaths.research),
     linkLabel: home.researchLink,
     layout: 'row' as const,
+    density: 'compact' as const,
     limit: 4,
     items: research.map((entry) => ({ entry, label: content.researchKinds[entry.data.kind] })),
   },

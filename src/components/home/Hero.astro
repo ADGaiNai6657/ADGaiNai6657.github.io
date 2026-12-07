@@ -5,8 +5,8 @@ import { sitePath } from '../../lib/urls';
 
 const { title, eyebrow, aboutLink, researchFocus } = messages.home;
 ---
-<section class="grid-layout border-b border-line pt-10 pb-10 sm:pt-14 sm:pb-14 lg:pt-20 lg:pb-16">
-  <div class="motion-enter min-w-0 md:col-span-8 lg:col-span-7">
+<section class="grid-layout border-b border-line pt-6 pb-6 sm:pt-10 sm:pb-10 lg:pt-16 lg:pb-10">
+  <div class="motion-enter min-w-0 md:col-span-7">
     <p class="meta-label flex items-center gap-2.5">
       <span class="size-2 shrink-0 bg-accent" aria-hidden="true"></span>
       {eyebrow}
@@ -15,13 +15,13 @@ const { title, eyebrow, aboutLink, researchFocus } = messages.home;
       <span class="block">{title.main}</span>
       <span class="block">{title.accent}<span class="text-accent">.</span></span>
     </h1>
-    <p class="mt-6 max-w-md text-[length:var(--text-body)] text-muted sm:mt-8">{profile.biography}</p>
+    <p class="mt-4 max-w-md text-[length:var(--text-body)] text-muted sm:mt-6">{profile.biography}</p>
     <a class="motion-link mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4" href={sitePath(sectionPaths.about)}>
       {aboutLink}<span aria-hidden="true">↗</span>
     </a>
   </div>
-  <aside class="motion-enter motion-enter-later min-w-0 border-t border-line pt-6 md:col-span-4 md:self-end md:border-t-0 md:border-l md:pt-0 md:pl-6 lg:col-span-5 lg:pl-8">
-    <div class="flex items-start gap-4">
+  <aside class="motion-enter motion-enter-later min-w-0 border-t border-line pt-6 md:col-span-5 md:self-end md:border-t-0 md:border-l md:pt-0 md:pl-6">
+    <div class="flex items-center gap-3">
       <img
         src={sitePath(profile.avatar || '/avatar.jpg')}
         alt={profile.identity}
@@ -29,12 +29,11 @@ const { title, eyebrow, aboutLink, researchFocus } = messages.home;
         height="400"
         class="size-12 shrink-0 border border-line object-cover"
       />
-      <div class="min-w-0">
-        <h2 class="meta-label">{researchFocus}</h2>
-        <p class="mt-2 text-[0.9375rem] leading-relaxed [overflow-wrap:anywhere]">{profile.research}</p>
-      </div>
+      <h2 class="meta-label">{researchFocus}</h2>
     </div>
-    <ul aria-label={messages.home.contact} class="mt-5 flex flex-wrap items-center gap-x-6 border-t border-line pt-3 text-sm font-medium">
+    <p class="mt-5 text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.025em] md:text-[1.375rem] lg:text-[clamp(1.625rem,2.35vw,2.25rem)] [overflow-wrap:anywhere]">{profile.research.title}</p>
+    <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-muted [overflow-wrap:anywhere]">{profile.research.summary}</p>
+    <ul aria-label={messages.home.contact} class="mt-6 flex flex-wrap items-center gap-x-6 border-t border-line pt-3 text-sm font-medium">
       {profile.githubProfile && <li><a class="motion-link inline-flex min-h-11 items-center gap-1.5 text-accent underline underline-offset-4" href={profile.githubProfile}>{messages.home.github}<span aria-hidden="true">↗</span></a></li>}
       {profile.githubRepositories && <li><a class="motion-link inline-flex min-h-11 items-center gap-1.5 text-accent underline underline-offset-4" href={profile.githubRepositories}>{messages.home.projectLink}<span aria-hidden="true">↗</span></a></li>}
       {profile.email && <li><a class="motion-link inline-flex min-h-11 items-center gap-1.5 text-accent underline underline-offset-4" href={`mailto:${profile.email}`}>{messages.pages.about.email}<span aria-hidden="true">↗</span></a></li>}

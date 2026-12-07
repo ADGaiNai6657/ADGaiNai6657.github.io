@@ -7,7 +7,7 @@ import { sitePath } from '../lib/urls';
 const copy = messages.pages.about;
 const facts = [
   { kicker: copy.kickers.education, label: copy.education, value: profile.education },
-  { kicker: copy.kickers.research, label: copy.research, value: profile.research },
+  { kicker: copy.kickers.research, label: copy.research, value: `${profile.research.title} - ${profile.research.summary}` },
   { kicker: copy.kickers.projects, label: copy.projects, value: profile.projects },
   { kicker: copy.kickers.skills, label: copy.skills, value: profile.skills },
 // ].filter(({ value }) => value !== '');
