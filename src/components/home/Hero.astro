@@ -31,7 +31,7 @@ const { title, eyebrow, aboutLink, researchFocus } = messages.home;
       />
       <h2 class="meta-label">{researchFocus}</h2>
     </div>
-    <p class="mt-5 text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.025em] md:text-[1.375rem] lg:text-[clamp(1.75rem,2.6vw,2.5rem)] [overflow-wrap:anywhere]">{profile.research.title}</p>
+    <p class="mt-5 text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.025em] md:text-[1.375rem] lg:text-[clamp(1.625rem,2.35vw,2.25rem)] [overflow-wrap:anywhere]">{profile.research.title}</p>
     <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-muted [overflow-wrap:anywhere]">{profile.research.summary}</p>
     <ul aria-label={messages.home.contact} class="mt-6 flex flex-wrap items-center gap-x-6 border-t border-line pt-3 text-sm font-medium">
       {profile.githubProfile && <li><a class="motion-link inline-flex min-h-11 items-center gap-1.5 text-accent underline underline-offset-4" href={profile.githubProfile}>{messages.home.github}<span aria-hidden="true">↗</span></a></li>}
